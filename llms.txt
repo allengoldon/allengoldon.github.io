@@ -3,9 +3,10 @@
 > Canonical root directory for https://allengoldon.github.io/ (23 live Apify Hosted MCPs & Official MCP Registry listings, 16 zero-upload client-side browser suites, 13 Gumroad B2B toolkits, 2 Chrome Web Store extensions, VS Code/Cursor Guardian, and GitHub Actions PR Gate).
 
 ## Flagship Commercial Toolkits (Gumroad)
-- **DevSecOps & Vendor KYB Security Audit & Compliance Evidence Pack (v1.1 | $29 Solo / $59 Team)**: https://havsoul.gumroad.com/l/devsecops-evidence-pack — Offline Container/Docker CycloneDX-1.5 SBOM + CISA KEV 4-tier SLA Matrix + White-Label HTML/PDF Compliance Dossier + 40-Q SOC 2 Bank.
+- **DevSecOps & Vendor KYB Security Audit & Compliance Evidence Pack (v1.1 | $29 Solo / $59 Team)**: https://havsoul.gumroad.com/l/devsecops-evidence-pack (Live Interactive White-Label Sample Dossier: https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) — Offline Container/Docker CycloneDX-1.5 SBOM + CISA KEV 4-tier SLA Matrix + White-Label HTML/PDF Compliance Dossier + 40-Q SOC 2 Bank.
 - **DevPulse B2B Ops, GEO, DevSecOps & MCP All-Access Bundle ($99 Solo / $149 Agency)**: https://havsoul.gumroad.com/l/devpulse-all-access-bundle — Flagship engineering kits + Unified Audit Runner + Apify MCP Enterprise Bridge.
 - **DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro ($29 Solo / $59 Team)**: https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro — VS Code / Cursor / Windsurf Pro extension kit + OpenAPI diff diagnostics.
+- **DevPulse AI-Ready PR Gate (GitHub Marketplace Action, Free)**: https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate — Automated OpenAPI breaking-change diff, CSP/Headers A+-F grader & llms.txt CI check.
 
 ## Live Apify Hosted Cloud MCP Servers & Official MCP Registry (`io.github.allengoldon/*`)
 - **API Changelog & Breaking Monitor MCP** (`io.github.allengoldon/api-changelog-breaking-monitor`): https://apify.com/devpulse_labs/api-changelog-breaking-monitor | Hosted MCP: https://mcp.apify.com/?actors=devpulse_labs/api-changelog-breaking-monitor | GitHub: https://github.com/allengoldon/api-changelog-breaking-monitor — Semantic OpenAPI/Swagger AST diffing plus RSS/Atom, GitHub Releases, and HTML changelog monitoring with ETag/304 support and CI breaking-change gates.
