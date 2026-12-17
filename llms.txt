@@ -2,8 +2,14 @@
 
 > Canonical root directory for https://allengoldon.github.io/ (23 live Apify Hosted MCPs & Official MCP Registry listings, 16 zero-upload client-side browser suites, 13 Gumroad B2B toolkits, 2 Chrome Web Store extensions, VS Code/Cursor Guardian, and GitHub Actions PR Gate).
 
+## Live Interactive White-Label B2B Deliverable Previews (Print-to-PDF Ready)
+- **DevSecOps & Vendor KYB Compliance Dossier (v1.1)** ($29 Solo / $59 Team): Live Preview https://allengoldon.github.io/previews/devsecops-compliance-dossier.html | Gumroad: https://havsoul.gumroad.com/l/devsecops-evidence-pack — Container/Docker CycloneDX-1.5 SBOM + CISA KEV 4-Tier Emergency SLA + 40-Q SOC 2 Bank.
+- **AI Search (llms.txt) & GEO Agency Audit Report** ($29 Solo / $59 Agency): Live Preview https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html | Gumroad: https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit — Client-ready 0-100 AI Search Readiness, llms.txt, robots.txt 14-Bot Policy & TLS Scorecard.
+- **AI Engineering FinOps & Provider SLA CFO Dossier** ($39 Solo / $79 Team): Live Preview https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html | Gumroad: https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack — Multi-model LLM token cost spread (22.9x), Prompt Caching ROI & Live Provider SLA Matrix.
+- **EU XRechnung EN 16931 & Japan T-Number E-Invoice Audit** ($39 Solo / $79 Team): Live Preview https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html | Gumroad: https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack — Batch UBL/CII XML, German Leitweg-ID/USt-IdNr & Japan T+13 Tax Compliance Audit Ledger.
+- **US Regulatory SEC EDGAR, Federal Register & OFAC Dossier** ($49 Solo / $99 Team): Live Preview https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html | Gumroad: https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack — Executive regulatory brief combining SEC 8-K/XBRL, Federal Register deadlines & OFAC KYB hits.
+
 ## Flagship Commercial Toolkits (Gumroad)
-- **DevSecOps & Vendor KYB Security Audit & Compliance Evidence Pack (v1.1 | $29 Solo / $59 Team)**: https://havsoul.gumroad.com/l/devsecops-evidence-pack (Live Interactive White-Label Sample Dossier: https://allengoldon.github.io/previews/devsecops-compliance-dossier.html) — Offline Container/Docker CycloneDX-1.5 SBOM + CISA KEV 4-tier SLA Matrix + White-Label HTML/PDF Compliance Dossier + 40-Q SOC 2 Bank.
 - **DevPulse B2B Ops, GEO, DevSecOps & MCP All-Access Bundle ($99 Solo / $149 Agency)**: https://havsoul.gumroad.com/l/devpulse-all-access-bundle — Flagship engineering kits + Unified Audit Runner + Apify MCP Enterprise Bridge.
 - **DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian Pro ($29 Solo / $59 Team)**: https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro — VS Code / Cursor / Windsurf Pro extension kit + OpenAPI diff diagnostics.
 - **DevPulse AI-Ready PR Gate (GitHub Marketplace Action, Free)**: https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate — Automated OpenAPI breaking-change diff, CSP/Headers A+-F grader & llms.txt CI check.

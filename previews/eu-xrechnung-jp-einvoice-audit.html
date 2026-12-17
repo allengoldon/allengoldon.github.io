@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevPulse E-Invoice Compliance Advisory — E-Invoice Compliance Audit Dossier</title>
+<style>
+  :root { --accent: #0f766e; --ink: #0f172a; --muted: #475569; --border: #cbd5e1; --bg: #f8fafc; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif; color: var(--ink); background: #fff; margin: 0; padding: 28px; line-height: 1.45; }
+  .header { border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .firm { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 700; }
+  h1 { margin: 4px 0 4px; font-size: 22px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; }
+  .meta { text-align: right; font-size: 12px; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+  .card { border: 1px solid var(--border); background: var(--bg); border-radius: 8px; padding: 10px 12px; }
+  .card-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .card-val { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  h2 { font-size: 16px; margin: 22px 0 10px; border-left: 4px solid var(--accent); padding-left: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 14px; }
+  th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge-pass { background: #dcfce7; color: #166534; }
+  .badge-warn { background: #fef9c3; color: #854d0e; }
+  .badge-fail { background: #fee2e2; color: #991b1b; }
+  .chip { display: inline-block; background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font-size: 12px; margin: 2px 4px 2px 0; }
+  .ok-note { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 12px; border-radius: 6px; color: #166534; font-size: 13px; }
+  .footer { margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+  @media print {
+    body { padding: 12px; }
+    .no-print { display: none; }
+    tr { page-break-inside: avoid; }
+  }
+  .dp-preview-bar { position: sticky; top: 0; z-index: 999; background: #0B1020; color: #EEF2FF; border-bottom: 2px solid #14B8A6; padding: 12px 18px; margin: -28px -28px 22px -28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-family: system-ui, -apple-system, sans-serif; }
+  .dp-preview-bar a { text-decoration: none; font-weight: 700; padding: 7px 12px; border-radius: 7px; display: inline-block; }
+  .dp-btn-buy { background: #14B8A6; color: #041515; }
+  .dp-btn-bundle { background: #F59E0B; color: #111827; }
+  .dp-btn-ghost { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; }
+  @media print { .dp-preview-bar { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="dp-preview-bar"><div><strong>Live White-Label Sample Output</strong> · Generated offline by <code>2025-2026 EU XRechnung &amp; Japan Qualified Invoice Kit</code> (Batch UBL/CII XML, German Leitweg-ID/USt-IdNr &amp; Japan T+13 Tax Compliance Audit Ledger · Press <strong>Cmd/Ctrl+P</strong> to test PDF export)</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a class="dp-btn-buy" href="https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack">Get Full CLI + Templates ($39 Solo / $79 Team) →</a><a class="dp-btn-bundle" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">All-Access Bundle ($99 / $149)</a><a class="dp-btn-ghost" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate">GitHub Marketplace PR Gate</a><a class="dp-btn-ghost" href="https://allengoldon.github.io/#previews">All 5 Live Previews</a></div></div>
+
+  <div class="header">
+    <div>
+      <div class="firm">DevPulse E-Invoice Compliance Advisory</div>
+      <h1>E-Invoice Compliance Audit Dossier</h1>
+      <p class="sub">EU XRechnung 3.0 (EN 16931) &amp; Japan Qualified Invoice Batch Dossier</p>
+    </div>
+    <div class="meta">
+      <div><strong>Batch Gate Status:</strong> <span class="badge badge-fail">FAIL</span></div>
+      <div>2026-12-17T02:33:56Z</div>
+      <div>compliance@example.com</div>
+    </div>
+  </div>
+
+  <p class="sub no-print">Tip: Use browser Print -&gt; Save as PDF (A4/Letter) for client-ready archival.</p>
+
+  <h2>Executive Batch Summary</h2>
+  <div class="cards">
+    <div class="card"><div class="card-label">Documents Audited</div><div class="card-val">7</div></div>
+    <div class="card"><div class="card-label">Passed</div><div class="card-val">5</div></div>
+    <div class="card"><div class="card-label">Warnings</div><div class="card-val">0</div></div>
+    <div class="card"><div class="card-label">Failed</div><div class="card-val">2</div></div>
+    <div class="card"><div class="card-label">Average Score</div><div class="card-val">85.3/100</div></div>
+  </div>
+
+  <h2>Document-by-Document Ledger</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>File</th>
+        <th>Invoice ID</th>
+        <th>Issue Date</th>
+        <th>Standard / Syntax</th>
+        <th>Seller / Issuer</th>
+        <th>Tax / T-Number</th>
+        <th>Payable</th>
+        <th>Status</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>01_valid_xrechnung_30_ubl.xml</td><td><code>XR-2026-00418</code></td><td>2026-12-10</td><td>XRechnung (EN 16931 DE)<br><small>UBL 2.1 Invoice</small></td><td>Nordwind Cloud Engineering GmbH</td><td><code>DE298451230</code></td><td class='num'>1649.64 EUR</td><td><span class='badge badge-pass'>PASS</span></td><td class='num'>100/100</td></tr><tr><td>02_valid_peppol_bis_30_ubl.xml</td><td><code>PEP-2026-8812</code></td><td>2026-12-10</td><td>Peppol BIS Billing 3.0<br><small>UBL 2.1 Invoice</small></td><td>RheinTech SaaS GmbH</td><td><code>DE298451230</code></td><td class='num'>2975.00 EUR</td><td><span class='badge badge-pass'>PASS</span></td><td class='num'>100/100</td></tr><tr><td>03_valid_zugferd_cii.xml</td><td><code>CII-2026-019</code></td><td>2026-12-10</td><td>XRechnung (EN 16931 DE)<br><small>UN/CEFACT CII (D16B)</small></td><td>Elbe Software GmbH</td><td><code>DE298451230</code></td><td class='num'>952.00 EUR</td><td><span class='badge badge-pass'>PASS</span></td><td class='num'>100/100</td></tr><tr><td>04_broken_xrechnung_ubl.xml</td><td><code>ERR-2026-99</code></td><td>2026-12-10</td><td>XRechnung (EN 16931 DE)<br><small>UBL 2.1 Invoice</small></td><td>Broken Demo GmbH</td><td><code>DE111111118</code></td><td class='num'>600.00 EUR</td><td><span class='badge badge-fail'>FAIL</span></td><td class='num'>54/100</td></tr><tr><td>05_valid_jp_qualified_invoice.json</td><td><code>JP-INV-2026-0301</code></td><td>2026-12-10</td><td>JP Qualified Invoice (T+13 &amp; 10%/8%)<br><small>JP Qualified Invoice JSON</small></td><td>Tokyo Cloud Solutions KK</td><td><code>T3100001234567</code></td><td class='num'>JPY 13,729</td><td><span class='badge badge-pass'>PASS</span></td><td class='num'>100/100</td></tr><tr><td>06_broken_jp_qualified_invoice.json</td><td><code>JP-INV-ERR-09</code></td><td>2026-12-10</td><td>JP Qualified Invoice (T+13 &amp; 10%/8%)<br><small>JP Qualified Invoice JSON</small></td><td>Demo Vendor KK</td><td><code>T9100001234567</code></td><td class='num'>JPY 3,092</td><td><span class='badge badge-fail'>FAIL</span></td><td class='num'>43/100</td></tr><tr><td>07_valid_en16931_invoice.json</td><td><code>JSON-2026-01</code></td><td>2026-12-10</td><td>XRechnung (EN 16931 DE)<br><small>EN 16931 JSON</small></td><td>Berlin Cloud GmbH</td><td><code>DE298451230</code></td><td class='num'>1190.00 EUR</td><td><span class='badge badge-pass'>PASS</span></td><td class='num'>100/100</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Compliance Exceptions &amp; Rule Findings</h2>
+  <table><thead><tr><th>File</th><th>Invoice ID</th><th>Rule ID</th><th>Status</th><th>Rule Description</th><th>Diagnostic Detail</th></tr></thead><tbody><tr><td>04_broken_xrechnung_ubl.xml</td><td><code>ERR-2026-99</code></td><td><code>BR-DE-15</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>BT-10 BuyerReference / German Leitweg-ID</td><td>Check digits mismatch: expected 54, got 19 (Mod 97 remainder=63).</td></tr>
+<tr><td>04_broken_xrechnung_ubl.xml</td><td><code>ERR-2026-99</code></td><td><code>BG-04</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>Seller BG-4 Identity &amp; Tax ID (BT-31 USt-IdNr / BT-32)</td><td>Seller=Broken Demo GmbH, Country=DE, Tax=Check digit mismatch: expected 7, got 8. (WARN: Missing BT-34 EndpointID)</td></tr>
+<tr><td>04_broken_xrechnung_ubl.xml</td><td><code>ERR-2026-99</code></td><td><code>PAY-DE-01</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>Payee German IBAN Mod 97 Check (BG-17)</td><td>IBAN Mod 97 failed: expected check digits 89, got 00.</td></tr>
+<tr><td>04_broken_xrechnung_ubl.xml</td><td><code>ERR-2026-99</code></td><td><code>BG-25</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>Line Items Math &amp; VAT Categories (1 lines)</td><td>Line 1 (Advisory Hours): expected net 450.00 != declared 500.00</td></tr>
+<tr><td>04_broken_xrechnung_ubl.xml</td><td><code>ERR-2026-99</code></td><td><code>BR-CO-14</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>BG-23 TaxSubtotals Math &amp; Sum = TaxTotal.TaxAmount</td><td>Category S (19%): 500.00 * 19% = 95.00 != declared 90.00</td></tr>
+<tr><td>04_broken_xrechnung_ubl.xml</td><td><code>ERR-2026-99</code></td><td><code>BR-CO-16</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>PayableAmount = TaxInclusive - Prepaid + Rounding</td><td>Expected BT-115=595.00, declared=600.00</td></tr>
+<tr><td>06_broken_jp_qualified_invoice.json</td><td><code>JP-INV-ERR-09</code></td><td><code>JP-INV-01</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>Issuer T-Number (T + 13 digits &amp; NTA check digit)</td><td>NTA check digit mismatch: expected 3 (from 9 - (42 mod 9)), got 9.</td></tr>
+<tr><td>06_broken_jp_qualified_invoice.json</td><td><code>JP-INV-ERR-09</code></td><td><code>JP-INV-04</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>8% Reduced Tax Rate Marker (※ Reduced-Rate Indicator)</td><td>Missing reduced-rate mark on 8% items: Line 3 (Reduced-Rate Tea A (Missing mark)), Line 4 (Reduced-Rate Tea B (Missing mark))</td></tr>
+<tr><td>06_broken_jp_qualified_invoice.json</td><td><code>JP-INV-ERR-09</code></td><td><code>JP-INV-06</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>NTA Single-Rounding-Per-Tax-Rate Rule</td><td>Per-line tax rounding violation detected! NTA requires rounding once per tax rate (10%=71 vs per-line sum=70; 8%=171 vs per-line sum=170).</td></tr>
+<tr><td>06_broken_jp_qualified_invoice.json</td><td><code>JP-INV-ERR-09</code></td><td><code>JP-INV-07</code></td><td><span class='badge badge-fail'>FAIL</span></td><td>Grand Total Reconciliation</td><td>Declared grand total=3090 vs computed=3092</td></tr></tbody></table>
+
+  <h2>Extracted B2B Counterparties (OFAC KYB Bridge)</h2>
+  <div><span class='chip'>Alpenwerk AG (DE)</span> <span class='chip'>Berlin Cloud GmbH (DE)</span> <span class='chip'>Broken Demo GmbH (DE)</span> <span class='chip'>Bund Agency (DE)</span> <span class='chip'>Bundesstelle E-Rechnung (DE)</span> <span class='chip'>Client Corp (JP)</span> <span class='chip'>Demo Vendor KK (JP)</span> <span class='chip'>Elbe Software GmbH (DE)</span> <span class='chip'>Freie Hansestadt Beschaffungsamt (DE)</span> <span class='chip'>Kansai Manufacturing Co., Ltd. (JP)</span> <span class='chip'>Nordwind Cloud Engineering GmbH (DE)</span> <span class='chip'>RheinTech SaaS GmbH (DE)</span> <span class='chip'>Sample Buyer AG (DE)</span> <span class='chip'>Tokyo Cloud Solutions KK (JP)</span></div>
+
+  <div class="footer">
+    <span>Generated 100% offline. Companion studio: https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/</span>
+    <span>DevPulse E-Invoice Compliance Advisory</span>
+  </div>
+</body>
+</html>
