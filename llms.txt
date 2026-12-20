@@ -60,5 +60,5 @@
 ## IDE Extensions, Chrome Extensions & CI/CD Actions
 - **DevPulse MCP, OpenAPI Diff & AI-Ready Workspace Guardian (VS Code / Cursor / Windsurf v0.1.0)**: https://github.com/allengoldon/devpulse-mcp-openapi-vscode-extension
 - **DevPulse AI-Ready PR Gate**: https://github.com/allengoldon/devpulse-ai-ready-pr-gate — Zero-dependency Python 3.9+ GitHub Composite Action checking OpenAPI 3.x breaking changes, CSP/Security Headers A+-F, llms.txt & 14-bot robots.txt AI Readiness, and secret/SSRF risks.
-- **Local CSV & Invoice Instant Auditor (Chrome Web Store)**: https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff — 
-- **Web Table & Docs Clipper (Chrome Web Store)**: https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko — 
+- **Local CSV & Invoice Instant Auditor (Chrome Web Store)**: https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff — 100% local offline Manifest V3 browser extension (connect-src 'none', zero telemetry).
+- **Web Table & Docs Clipper (Chrome Web Store)**: https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko — 100% local offline Manifest V3 browser extension (connect-src 'none', zero telemetry).
