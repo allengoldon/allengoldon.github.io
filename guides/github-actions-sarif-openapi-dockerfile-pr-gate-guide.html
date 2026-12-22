@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-Dependency GitHub Actions PR Gate: OpenAPI Diff, CSP Headers, llms.txt, Dockerfile &amp; SARIF 2.1.0 — DevPulse Labs</title>
+  <meta name="description" content="Drop-in GitHub Actions CI/CD blueprint using DevPulse AI-Ready PR Gate v0.2.0 to catch OpenAPI 3.x breaking changes, weak CSP/HSTS headers, AI-bot blocks, hardcoded secrets, and Dockerfile risks with native SARIF 2.1.0 Code Scanning.">
+  <link rel="canonical" href="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="Zero-Dependency GitHub Actions PR Gate: OpenAPI Diff, CSP Headers, llms.txt, Dockerfile &amp; SARIF 2.1.0">
+  <meta property="og:description" content="Drop-in GitHub Actions CI/CD blueprint using DevPulse AI-Ready PR Gate v0.2.0 to catch OpenAPI 3.x breaking changes, weak CSP/HSTS headers, AI-bot blocks, hardcoded secrets, and Dockerfile risks with native SARIF 2.1.0 Code Scanning.">
+  <meta property="og:url" content="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Zero-Dependency GitHub Actions PR Gate: OpenAPI Diff, CSP Headers, llms.txt, Dockerfile &amp; SARIF 2.1.0">
+  <meta name="twitter:description" content="Drop-in GitHub Actions CI/CD blueprint using DevPulse AI-Ready PR Gate v0.2.0 to catch OpenAPI 3.x breaking changes, weak CSP/HSTS headers, AI-bot blocks, hardcoded secrets, and Dockerfile risks with native SARIF 2.1.0 Code Scanning.">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Zero-Dependency GitHub Actions PR Gate: OpenAPI Diff, CSP Headers, llms.txt, Dockerfile & SARIF 2.1.0", "description": "Drop-in GitHub Actions CI/CD blueprint using DevPulse AI-Ready PR Gate v0.2.0 to catch OpenAPI 3.x breaking changes, weak CSP/HSTS headers, AI-bot blocks, hardcoded secrets, and Dockerfile risks with native SARIF 2.1.0 Code Scanning.", "url": "https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}, "publisher": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does DevPulse AI-Ready PR Gate make any outbound network calls or send telemetry?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every check executes 100% offline using Python 3.9+ standard library modules only — zero third-party packages, zero outbound HTTP calls, and zero telemetry."}}, {"@type": "Question", "name": "How do I suppress an intentional line in tests or fixtures?", "acceptedAnswer": {"@type": "Answer", "text": "Add `# devpulse-ignore` or `# devpulse-ignore: RULE-ID` on the specific line to suppress known intentional fixtures while keeping strict enforcement across production code."}}]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DevPulse B2B Ops, GEO, DevSecOps & MCP All-Access Bundle", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "url": "https://allengoldon.github.io/previews/devsecops-compliance-dossier.html", "offers": {"@type": "Offer", "price": "99.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://havsoul.gumroad.com/l/devpulse-all-access-bundle"}}]</script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a30; --border:#253359; --text:#eef2ff; --muted:#9fb0d6; --accent:#5eead4; --pro:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    nav.crumb { font-size:.88rem; color:var(--muted); margin-bottom:16px; }
+    nav.crumb a { color:var(--accent); text-decoration:none; }
+    .kicker { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; text-transform:uppercase; background:rgba(94,234,212,.14); color:var(--accent); margin-bottom:10px; }
+    h1 { margin:0 0 12px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.25; }
+    p.lead { color:var(--muted); font-size:1.02rem; margin:0 0 20px; }
+    .cta-box { padding:18px 20px; border-radius:12px; background:linear-gradient(135deg,#111d38,#1b2b52); border:1px solid #35508f; margin:20px 0 28px; }
+    .cta-box strong { color:#fff; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.9rem; border:1px solid var(--border); color:var(--text); background:var(--panel); }
+    .btn.primary { background:#0d9488; border-color:#14b8a6; color:#041515; }
+    .btn.gold { background:#d97706; border-color:#f59e0b; color:#111; }
+    h2 { margin:32px 0 12px; font-size:1.3rem; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    pre { background:#070b16; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; line-height:1.5; color:#dbeafe; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin:12px 0 20px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:.88rem; vertical-align:top; }
+    th { background:#172240; color:var(--muted); }
+    ul.check { padding-left:20px; }
+    ul.check li { margin-bottom:10px; }
+    details.faq { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:10px; }
+    details.faq summary { font-weight:700; cursor:pointer; }
+    details.faq p { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:.86rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="https://allengoldon.github.io/">DevPulse Labs Home</a> / <a href="https://allengoldon.github.io/#guides">Technical Playbooks</a> / CI/CD &amp; GitHub Actions</nav>
+    <span class="kicker">CI/CD &amp; GitHub Actions · Zero-Dependency Playbook</span>
+    <h1>Zero-Dependency GitHub Actions PR Gate: OpenAPI Diff, CSP Headers, llms.txt, Dockerfile &amp; SARIF 2.1.0</h1>
+    <p class="lead">Drop-in GitHub Actions CI/CD blueprint using DevPulse AI-Ready PR Gate v0.2.0 to catch OpenAPI 3.x breaking changes, weak CSP/HSTS headers, AI-bot blocks, hardcoded secrets, and Dockerfile risks with native SARIF 2.1.0 Code Scanning.</p>
+
+    <section class="cta-box" aria-label="Interactive Preview and Commercial Kit">
+      <div><strong>Try Real Output First (Zero SaaS Lock-In):</strong> Inspect a sanitized, print-to-PDF white-label sample generated by <code>DevPulse B2B Ops, GEO, DevSecOps &amp; MCP All-Access Bundle</code>, test our free zero-upload browser studio, or unlock one-time source ownership.</div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://allengoldon.github.io/previews/devsecops-compliance-dossier.html">Open Live White-Label Compliance Dossier →</a>
+        <a class="btn gold" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">Get Kit ($99 Solo / $149 Agency)</a>
+        <a class="btn" href="https://allengoldon.github.io/mcp-github-action-pr-gate-studio/">Free AI-Ready PR Gate Studio</a>
+        <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate">GitHub Marketplace PR Gate (Free)</a>
+        <a class="btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">All-Access Bundle ($99/$149)</a>
+      </div>
+    </section>
+
+    <h2>1. Reference Matrix — DevPulse AI-Ready PR Gate v0.2.0 Offline Checks &amp; SARIF Rule Coverage</h2>
+    <table>
+      <thead>
+        <tr><th>Gate Check</th><th>Example Rule IDs</th><th>Blocking Policy Token</th><th>Zero-Dependency Runtime</th></tr>
+      </thead>
+      <tbody>
+          <tr><td>1. OpenAPI 3.x / Swagger 2.0 Diff</td><td>Removed endpoint, newly required field, narrowed enum</td><td>`breaking`</td><td>Pure Python 3.9+ `$ref` + `allOf` resolver</td></tr>
+          <tr><td>2. CSP &amp; Security Headers (`A+–F`)</td><td>Missing HSTS, `unsafe-inline`, wildcard CSP, missing `frame-ancestors`</td><td>`headers`</td><td>Parses `_headers`, `vercel.json`, `headers.txt`</td></tr>
+          <tr><td>3. AI Readiness + Secrets / SSRF</td><td>`AI-LLMS-MISSING`, `SEC-AWS-KEY`, `SSRF-IMDS-URL`, `verify=False`</td><td>`ai_readiness`, `secrets`, `ssrf`</td><td>Offline regex + 14-bot `robots.txt` audit</td></tr>
+          <tr><td>4. Dockerfile Hygiene (`v0.2.0`)</td><td>`DOCKER-UNPINNED-IMAGE`, `DOCKER-ROOT-USER`, `DOCKER-PIPE-TO-SHELL`, `DOCKER-HARDCODED-SECRET`</td><td>`dockerfile`</td><td>Zero-network Dockerfile AST/line audit + SARIF 2.1.0</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Copy-Paste Quick Start (CLI / Workflow / Policy)</h2>
+    <pre><code># .github/workflows/ai-ready-pr-gate.yml
+name: DevPulse AI-Ready PR Gate (SARIF 2.1.0)
+on: [pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  pr-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        uses: allengoldon/devpulse-ai-ready-pr-gate@v1
+        with:
+          fail-on: &#x27;breaking,headers,secrets,dockerfile&#x27;
+          output-sarif: &#x27;devpulse-pr-gate.sarif&#x27;
+      - if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.gate.outputs.report-sarif }}</code></pre>
+
+    <h2>3. Production Implementation Checklist</h2>
+    <ul class="check">
+        <li>Install `allengoldon/devpulse-ai-ready-pr-gate@v1` from GitHub Marketplace (100% free, zero npm/pip install overhead, sub-second execution).</li>
+        <li>Upload `devpulse-pr-gate.sarif` via `github/codeql-action/upload-sarif@v3` so every finding renders natively inside GitHub Security → Code Scanning Alerts and PR diffs.</li>
+        <li>Start with `fail-on: &#x27;none&#x27;` (advisory mode) on legacy repos, then ratchet up to `fail-on: &#x27;breaking,headers,secrets,dockerfile&#x27;` or `strict`.</li>
+        <li>Pair CI gating with our VS Code / Cursor Workspace Guardian extension and offline white-label compliance kits for full audit coverage.</li>
+    </ul>
+
+    <h2>4. Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>Does DevPulse AI-Ready PR Gate make any outbound network calls or send telemetry?</summary>
+        <p>No. Every check executes 100% offline using Python 3.9+ standard library modules only — zero third-party packages, zero outbound HTTP calls, and zero telemetry.</p>
+      </details>
+      <details class="faq" open>
+        <summary>How do I suppress an intentional line in tests or fixtures?</summary>
+        <p>Add `# devpulse-ignore` or `# devpulse-ignore: RULE-ID` on the specific line to suppress known intentional fixtures while keeping strict enforcement across production code.</p>
+      </details>
+
+    <footer>
+      <p><strong>More DevPulse Playbooks:</strong> <a href="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html">CISA KEV SLA, Container SBOM &amp; SOC 2 Playbook</a> · <a href="https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html">llms.txt &amp; AI Search GEO Agency Audit Guide</a> · <a href="https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html">LLM API FinOps, Caching ROI &amp; Provider SLA Guide</a> · <a href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html">EU XRechnung EN 16931 &amp; Japan T-Number E-Invoice Guide</a></p>
+      <p><a href="https://allengoldon.github.io/">DevPulse Labs Portal</a> · <a href="https://allengoldon.github.io/llms.txt">llms.txt</a> · <a href="https://apify.com/devpulse_labs">23 Live Apify MCPs</a> · <a href="https://havsoul.gumroad.com/">Gumroad Storefront</a> · Updated 2026-12-22 · Zero trackers &amp; zero PII.</p>
+    </footer>
+  </div>
+</body>
+</html>

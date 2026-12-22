@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CISA KEV 4-Tier Remediation SLA, CycloneDX SBOM &amp; SOC 2 Vendor KYB Playbook (2026) — DevPulse Labs</title>
+  <meta name="description" content="Deterministic DevSecOps playbook mapping CISA Known Exploited Vulnerabilities (KEV), Docker Hub multi-arch digest drift, CycloneDX 1.5 SBOMs, and 40-question SOC 2 Type II vendor KYB dossiers.">
+  <link rel="canonical" href="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="CISA KEV 4-Tier Remediation SLA, CycloneDX SBOM &amp; SOC 2 Vendor KYB Playbook (2026)">
+  <meta property="og:description" content="Deterministic DevSecOps playbook mapping CISA Known Exploited Vulnerabilities (KEV), Docker Hub multi-arch digest drift, CycloneDX 1.5 SBOMs, and 40-question SOC 2 Type II vendor KYB dossiers.">
+  <meta property="og:url" content="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CISA KEV 4-Tier Remediation SLA, CycloneDX SBOM &amp; SOC 2 Vendor KYB Playbook (2026)">
+  <meta name="twitter:description" content="Deterministic DevSecOps playbook mapping CISA Known Exploited Vulnerabilities (KEV), Docker Hub multi-arch digest drift, CycloneDX 1.5 SBOMs, and 40-question SOC 2 Type II vendor KYB dossiers.">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CISA KEV 4-Tier Remediation SLA, CycloneDX SBOM & SOC 2 Vendor KYB Playbook (2026)", "description": "Deterministic DevSecOps playbook mapping CISA Known Exploited Vulnerabilities (KEV), Docker Hub multi-arch digest drift, CycloneDX 1.5 SBOMs, and 40-question SOC 2 Type II vendor KYB dossiers.", "url": "https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}, "publisher": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does CISA KEV prioritization reduce CVE alert fatigue?", "acceptedAnswer": {"@type": "Answer", "text": "Instead of treating thousands of theoretical CVSS scores equally, CISA KEV isolates vulnerabilities with confirmed active exploitation in the wild and flags known ransomware linkage so DevSecOps teams patch P0/P1 risks first with auditable SLA deadlines."}}, {"@type": "Question", "name": "Can I generate white-label HTML/PDF compliance dossiers offline without SaaS subscriptions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DevSecOps & Vendor KYB Evidence Pack v1.1 runs strictly offline with Python 3.9+ standard library only, taking JSON snapshots from our MCP tools and emitting print-to-PDF white-label executive dossiers plus a 40-question SOC 2 answer bank."}}]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DevSecOps & Vendor KYB Evidence Pack v1.1", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "url": "https://allengoldon.github.io/previews/devsecops-compliance-dossier.html", "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://havsoul.gumroad.com/l/devsecops-evidence-pack"}}]</script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a30; --border:#253359; --text:#eef2ff; --muted:#9fb0d6; --accent:#5eead4; --pro:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    nav.crumb { font-size:.88rem; color:var(--muted); margin-bottom:16px; }
+    nav.crumb a { color:var(--accent); text-decoration:none; }
+    .kicker { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; text-transform:uppercase; background:rgba(94,234,212,.14); color:var(--accent); margin-bottom:10px; }
+    h1 { margin:0 0 12px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.25; }
+    p.lead { color:var(--muted); font-size:1.02rem; margin:0 0 20px; }
+    .cta-box { padding:18px 20px; border-radius:12px; background:linear-gradient(135deg,#111d38,#1b2b52); border:1px solid #35508f; margin:20px 0 28px; }
+    .cta-box strong { color:#fff; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.9rem; border:1px solid var(--border); color:var(--text); background:var(--panel); }
+    .btn.primary { background:#0d9488; border-color:#14b8a6; color:#041515; }
+    .btn.gold { background:#d97706; border-color:#f59e0b; color:#111; }
+    h2 { margin:32px 0 12px; font-size:1.3rem; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    pre { background:#070b16; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; line-height:1.5; color:#dbeafe; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin:12px 0 20px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:.88rem; vertical-align:top; }
+    th { background:#172240; color:var(--muted); }
+    ul.check { padding-left:20px; }
+    ul.check li { margin-bottom:10px; }
+    details.faq { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:10px; }
+    details.faq summary { font-weight:700; cursor:pointer; }
+    details.faq p { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:.86rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="https://allengoldon.github.io/">DevPulse Labs Home</a> / <a href="https://allengoldon.github.io/#guides">Technical Playbooks</a> / DevSecOps &amp; SOC 2</nav>
+    <span class="kicker">DevSecOps &amp; SOC 2 · Zero-Dependency Playbook</span>
+    <h1>CISA KEV 4-Tier Remediation SLA, CycloneDX SBOM &amp; SOC 2 Vendor KYB Playbook (2026)</h1>
+    <p class="lead">Deterministic DevSecOps playbook mapping CISA Known Exploited Vulnerabilities (KEV), Docker Hub multi-arch digest drift, CycloneDX 1.5 SBOMs, and 40-question SOC 2 Type II vendor KYB dossiers.</p>
+
+    <section class="cta-box" aria-label="Interactive Preview and Commercial Kit">
+      <div><strong>Try Real Output First (Zero SaaS Lock-In):</strong> Inspect a sanitized, print-to-PDF white-label sample generated by <code>DevSecOps &amp; Vendor KYB Evidence Pack v1.1</code>, test our free zero-upload browser studio, or unlock one-time source ownership.</div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://allengoldon.github.io/previews/devsecops-compliance-dossier.html">Open Live Printable DevSecOps Dossier →</a>
+        <a class="btn gold" href="https://havsoul.gumroad.com/l/devsecops-evidence-pack">Get Kit ($29 Solo / $59 Team)</a>
+        <a class="btn" href="https://allengoldon.github.io/csp-security-headers-studio/">Free CSP &amp; Security Headers Studio</a>
+        <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate">GitHub Marketplace PR Gate (Free)</a>
+        <a class="btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">All-Access Bundle ($99/$149)</a>
+      </div>
+    </section>
+
+    <h2>1. Reference Matrix — 4-Tier CISA KEV &amp; Container CVE Emergency Remediation SLA Matrix</h2>
+    <table>
+      <thead>
+        <tr><th>Priority Tier</th><th>Trigger Criteria</th><th>Target SLA</th><th>Required Evidence Artifact</th></tr>
+      </thead>
+      <tbody>
+          <tr><td>P0 · Emergency</td><td>In CISA KEV catalog + Known Ransomware Campaign Use</td><td>24–48 hours</td><td>Patched image digest + updated CycloneDX 1.5 SBOM + ticket link</td></tr>
+          <tr><td>P1 · Critical</td><td>In CISA KEV catalog OR CVSS &gt;= 9.0 with fixed version available</td><td>7 days (or BOD due date)</td><td>Rebuild log + SARIF 2.1.0 zero-finding verification</td></tr>
+          <tr><td>P2 · High</td><td>CVSS 7.0–8.9 OR base image drifted &gt;30d from :latest digest</td><td>30 days</td><td>Scheduled base-image pin (`@sha256:...`) + PR Gate pass</td></tr>
+          <tr><td>P3 · Standard</td><td>CVSS &lt; 7.0 / dev-only dependency / non-root hardening gap</td><td>90 days</td><td>Quarterly DevSecOps white-label compliance dossier</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Copy-Paste Quick Start (CLI / Workflow / Policy)</h2>
+    <pre><code># 1. Zero-clone CISA KEV + NIST NVD CVE 2.0 priority triage via uvx
+uvx --from git+https://github.com/allengoldon/cisa-kev-nvd-radar-mcp \
+  cisa-kev-nvd-radar-mcp --kev-only --max-output-items 10
+
+# 2. Audit Docker Hub v2 multi-arch digest drift + Google OSV + CISA KEV
+uvx --from git+https://github.com/allengoldon/container-image-osv-dockerhub-radar-mcp \
+  container-image-osv-dockerhub-radar-mcp --mcp</code></pre>
+
+    <h2>3. Production Implementation Checklist</h2>
+    <ul class="check">
+        <li>Correlate every production `Dockerfile`, `requirements.txt`, `package.json`, and CycloneDX/SPDX SBOM against official Google OSV (`/v1/querybatch`) and U.S. CISA KEV JSON feeds.</li>
+        <li>Pin container base images by immutable `@sha256` digest rather than mutable `:latest` tags and verify both `linux/amd64` and `linux/arm64` manifests.</li>
+        <li>Attach domain TLS/SSL expiry, DoH DNS (`SPF`/`DMARC`/`CAA`), and OFAC/Trade.gov KYB screening evidence alongside software vulnerability evidence for enterprise procurement.</li>
+        <li>Export native OASIS SARIF 2.1.0 findings on every pull request using `allengoldon/devpulse-ai-ready-pr-gate@v1` into GitHub Security → Code Scanning.</li>
+    </ul>
+
+    <h2>4. Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>How does CISA KEV prioritization reduce CVE alert fatigue?</summary>
+        <p>Instead of treating thousands of theoretical CVSS scores equally, CISA KEV isolates vulnerabilities with confirmed active exploitation in the wild and flags known ransomware linkage so DevSecOps teams patch P0/P1 risks first with auditable SLA deadlines.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Can I generate white-label HTML/PDF compliance dossiers offline without SaaS subscriptions?</summary>
+        <p>Yes. DevSecOps &amp; Vendor KYB Evidence Pack v1.1 runs strictly offline with Python 3.9+ standard library only, taking JSON snapshots from our MCP tools and emitting print-to-PDF white-label executive dossiers plus a 40-question SOC 2 answer bank.</p>
+      </details>
+
+    <footer>
+      <p><strong>More DevPulse Playbooks:</strong> <a href="https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html">llms.txt &amp; AI Search GEO Agency Audit Guide</a> · <a href="https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html">LLM API FinOps, Caching ROI &amp; Provider SLA Guide</a> · <a href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html">EU XRechnung EN 16931 &amp; Japan T-Number E-Invoice Guide</a> · <a href="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html">GitHub Actions SARIF 2.1.0 &amp; Dockerfile PR Gate Guide</a></p>
+      <p><a href="https://allengoldon.github.io/">DevPulse Labs Portal</a> · <a href="https://allengoldon.github.io/llms.txt">llms.txt</a> · <a href="https://apify.com/devpulse_labs">23 Live Apify MCPs</a> · <a href="https://havsoul.gumroad.com/">Gumroad Storefront</a> · Updated 2026-12-22 · Zero trackers &amp; zero PII.</p>
+    </footer>
+  </div>
+</body>
+</html>
