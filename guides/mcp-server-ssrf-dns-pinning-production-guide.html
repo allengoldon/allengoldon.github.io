@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardening Production MCP Servers: DNS-Pinned SSRF Allowlists, IMDS Blocking &amp; Budget Circuit Breakers (Python Stdlib) — DevPulse Labs</title>
+  <meta name="description" content="Security architecture playbook for AI engineers deploying Model Context Protocol (MCP) servers: stopping AWS/GCP/Azure IMDS (169.254.169.254), IPv4-mapped IPv6 bypasses, 302 redirect SSRF, DNS rebinding, and runaway agent loops in zero-dependency Python 3.9+.">
+  <link rel="canonical" href="https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="Hardening Production MCP Servers: DNS-Pinned SSRF Allowlists, IMDS Blocking &amp; Budget Circuit Breakers (Python Stdlib)">
+  <meta property="og:description" content="Security architecture playbook for AI engineers deploying Model Context Protocol (MCP) servers: stopping AWS/GCP/Azure IMDS (169.254.169.254), IPv4-mapped IPv6 bypasses, 302 redirect SSRF, DNS rebinding, and runaway agent loops in zero-dependency Python 3.9+.">
+  <meta property="og:url" content="https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hardening Production MCP Servers: DNS-Pinned SSRF Allowlists, IMDS Blocking &amp; Budget Circuit Breakers (Python Stdlib)">
+  <meta name="twitter:description" content="Security architecture playbook for AI engineers deploying Model Context Protocol (MCP) servers: stopping AWS/GCP/Azure IMDS (169.254.169.254), IPv4-mapped IPv6 bypasses, 302 redirect SSRF, DNS rebinding, and runaway agent loops in zero-dependency Python 3.9+.">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Hardening Production MCP Servers: DNS-Pinned SSRF Allowlists, IMDS Blocking & Budget Circuit Breakers (Python Stdlib)", "description": "Security architecture playbook for AI engineers deploying Model Context Protocol (MCP) servers: stopping AWS/GCP/Azure IMDS (169.254.169.254), IPv4-mapped IPv6 bypasses, 302 redirect SSRF, DNS rebinding, and runaway agent loops in zero-dependency Python 3.9+.", "url": "https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}, "publisher": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why build MCP guardrails on Python 3.9+ stdlib instead of heavy framework middlewares?", "acceptedAnswer": {"@type": "Answer", "text": "Every transitive package added to an MCP server expands your supply-chain blast radius and slows cold starts under `uvx`. Pure stdlib (`ipaddress`, `socket`, `ssl`, `urllib`, `threading`) gives sub-100ms startup and zero third-party CVEs."}}, {"@type": "Question", "name": "What templates come inside the MCP Production Starter Kit ($29/$49)?", "acceptedAnswer": {"@type": "Answer", "text": "You get 5 self-contained production templates (3 Python 3.9+ stdlib + 2 TypeScript Node 18+ ESM covering both stdio and Streamable HTTP transports) pre-wired with SSRF DNS/redirect protection, token-bucket rate limiting, prompt-injection quarantine, micro-USD budget circuit breakers, and full unit tests."}}]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MCP Server & AI Agent Guardrail Production Starter Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "url": "https://allengoldon.github.io/mcp-client-sandbox-tester/", "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://havsoul.gumroad.com/l/mcp-production-starter-kit"}}]</script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a30; --border:#253359; --text:#eef2ff; --muted:#9fb0d6; --accent:#5eead4; --pro:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    nav.crumb { font-size:.88rem; color:var(--muted); margin-bottom:16px; }
+    nav.crumb a { color:var(--accent); text-decoration:none; }
+    .kicker { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; text-transform:uppercase; background:rgba(94,234,212,.14); color:var(--accent); margin-bottom:10px; }
+    h1 { margin:0 0 12px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.25; }
+    p.lead { color:var(--muted); font-size:1.02rem; margin:0 0 20px; }
+    .cta-box { padding:18px 20px; border-radius:12px; background:linear-gradient(135deg,#111d38,#1b2b52); border:1px solid #35508f; margin:20px 0 28px; }
+    .cta-box strong { color:#fff; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.9rem; border:1px solid var(--border); color:var(--text); background:var(--panel); }
+    .btn.primary { background:#0d9488; border-color:#14b8a6; color:#041515; }
+    .btn.gold { background:#d97706; border-color:#f59e0b; color:#111; }
+    h2 { margin:32px 0 12px; font-size:1.3rem; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    pre { background:#070b16; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; line-height:1.5; color:#dbeafe; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin:12px 0 20px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:.88rem; vertical-align:top; }
+    th { background:#172240; color:var(--muted); }
+    ul.check { padding-left:20px; }
+    ul.check li { margin-bottom:10px; }
+    details.faq { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:10px; }
+    details.faq summary { font-weight:700; cursor:pointer; }
+    details.faq p { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:.86rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="https://allengoldon.github.io/">DevPulse Labs Home</a> / <a href="https://allengoldon.github.io/#guides">Technical Playbooks</a> / MCP Security &amp; AI Engineering</nav>
+    <span class="kicker">MCP Security &amp; AI Engineering · Zero-Dependency Playbook</span>
+    <h1>Hardening Production MCP Servers: DNS-Pinned SSRF Allowlists, IMDS Blocking &amp; Budget Circuit Breakers (Python Stdlib)</h1>
+    <p class="lead">Security architecture playbook for AI engineers deploying Model Context Protocol (MCP) servers: stopping AWS/GCP/Azure IMDS (169.254.169.254), IPv4-mapped IPv6 bypasses, 302 redirect SSRF, DNS rebinding, and runaway agent loops in zero-dependency Python 3.9+.</p>
+
+    <section class="cta-box" aria-label="Interactive Preview and Commercial Kit">
+      <div><strong>Try Real Output First (Zero SaaS Lock-In):</strong> Inspect a sanitized, print-to-PDF white-label sample generated by <code>MCP Server &amp; AI Agent Guardrail Production Starter Kit</code>, test our free zero-upload browser studio, or unlock one-time source ownership.</div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://allengoldon.github.io/mcp-client-sandbox-tester/">Open MCP Client JSON-RPC Sandbox →</a>
+        <a class="btn primary" href="https://allengoldon.github.io/mcp-config-studio/">Open Multi-Client MCP Config Studio →</a>
+        <a class="btn gold" href="https://havsoul.gumroad.com/l/mcp-production-starter-kit">Get Kit ($29 Starter / $49 Pro Commercial)</a>
+        <a class="btn" href="https://apify.com/devpulse_labs">23 Live Apify Hosted MCPs</a>
+        <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate">GitHub Marketplace PR Gate (Free)</a>
+        <a class="btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">All-Access Bundle ($99/$149)</a>
+      </div>
+    </section>
+
+    <h2>1. Reference Matrix — MCP Server Production Attack Surface &amp; Deterministic Defenses</h2>
+    <table>
+      <thead>
+        <tr><th>Failure / Attack Vector</th><th>Why Naive Allowlists Fail</th><th>Deterministic Stdlib Control</th><th>JSON-RPC Error / Action</th></tr>
+      </thead>
+      <tbody>
+          <tr><td>Cloud IMDS (`169.254.169.254`) &amp; CGNAT</td><td>Regex host checks miss numeric/hex IPs and `100.64.0.0/10`</td><td>Parse every resolved address via `ipaddress` + unwrap `ipv4_mapped`</td><td>`-32031 SSRFBlockedError` before socket connect</td></tr>
+          <tr><td>HTTP 302 Redirect SSRF</td><td>Initial domain is public, then redirects to `http://127.0.0.1:8080`</td><td>Disable auto-redirects (`_NoRedirectHandler`), re-validate every hop</td><td>Block hop &amp; cap `max_redirects=3`</td></tr>
+          <tr><td>DNS Rebinding (TOCTOU)</td><td>Attacker DNS flips TTL=0 between validation and HTTP connect</td><td>Resolve once, validate all returned IPs, pin verified IP on socket</td><td>Eliminate second unsanitized DNS lookup</td></tr>
+          <tr><td>Agent Loop Cost Runaway</td><td>LLM loops `tools/call` or passes `NaN`/`Infinity` cost metadata</td><td>Per-key `TokenBucketRateLimiter` + `math.isfinite()` micro-USD cap</td><td>`-32029 RateLimitExceeded` / `-32030 BudgetExceeded`</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Copy-Paste Quick Start (CLI / Workflow / Policy)</h2>
+    <pre><code># Zero-dependency Python 3.9+ SSRF IP classifier (blocks RFC1918, CGNAT, IMDS, IPv4-mapped IPv6)
+import ipaddress
+CGNAT_NET = ipaddress.ip_network(&#x27;100.64.0.0/10&#x27;)
+
+def is_forbidden_ip(ip_obj):
+    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
+        ip_obj = ip_obj.ipv4_mapped
+    if (ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local
+            or ip_obj.is_multicast or ip_obj.is_reserved or ip_obj.is_unspecified):
+        return True
+    return isinstance(ip_obj, ipaddress.IPv4Address) and ip_obj in CGNAT_NET</code></pre>
+
+    <h2>3. Production Implementation Checklist</h2>
+    <ul class="check">
+        <li>Reject non-HTTPS schemes, embedded URL credentials (`user:pass@host`), internal suffixes (`.local`, `.internal`, `.localhost`), raw IP literals, and non-443 ports by default.</li>
+        <li>Disable automatic HTTP redirect following in `urllib` / `httpx` and re-run full host + DNS + IP validation on every `301`/`302`/`307`/`308` hop.</li>
+        <li>Cap response bodies strictly (`read(max_bytes + 1)`) and wrap outbound tool results with prompt-injection quarantine framing before returning to the LLM context.</li>
+        <li>Test all 23 live DevPulse Apify Hosted MCPs and generate IDE configs for Claude Desktop, Cursor, Windsurf, VS Code, and Cline using our free zero-upload MCP studios.</li>
+    </ul>
+
+    <h2>4. Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>Why build MCP guardrails on Python 3.9+ stdlib instead of heavy framework middlewares?</summary>
+        <p>Every transitive package added to an MCP server expands your supply-chain blast radius and slows cold starts under `uvx`. Pure stdlib (`ipaddress`, `socket`, `ssl`, `urllib`, `threading`) gives sub-100ms startup and zero third-party CVEs.</p>
+      </details>
+      <details class="faq" open>
+        <summary>What templates come inside the MCP Production Starter Kit ($29/$49)?</summary>
+        <p>You get 5 self-contained production templates (3 Python 3.9+ stdlib + 2 TypeScript Node 18+ ESM covering both stdio and Streamable HTTP transports) pre-wired with SSRF DNS/redirect protection, token-bucket rate limiting, prompt-injection quarantine, micro-USD budget circuit breakers, and full unit tests.</p>
+      </details>
+
+    <footer>
+      <p><strong>More DevPulse Playbooks:</strong> <a href="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html">CISA KEV SLA, Container SBOM &amp; SOC 2 Playbook</a> · <a href="https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html">llms.txt &amp; AI Search GEO Agency Audit Guide</a> · <a href="https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html">LLM API FinOps, Caching ROI &amp; Provider SLA Guide</a> · <a href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html">EU XRechnung EN 16931 &amp; Japan T-Number E-Invoice Guide</a> · <a href="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html">GitHub Actions SARIF 2.1.0 &amp; Dockerfile PR Gate Guide</a> · <a href="https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html">Zero-Upload CSV Invoice Reconciliation &amp; Formula-Safety Guide</a> · <a href="https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html">OpenAPI Breaking-Change CI PR Gate &amp; IDE Guide</a></p>
+      <p><a href="https://allengoldon.github.io/">DevPulse Labs Portal</a> · <a href="https://allengoldon.github.io/guides/">All 8 Playbooks</a> · <a href="https://allengoldon.github.io/llms.txt">llms.txt</a> · <a href="https://apify.com/devpulse_labs">23 Live Apify MCPs</a> · <a href="https://havsoul.gumroad.com/">Gumroad Storefront</a> · Updated 2026-12-25 · Zero trackers &amp; zero PII.</p>
+    </footer>
+  </div>
+</body>
+</html>

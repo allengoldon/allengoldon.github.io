@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Interactive Dockerfile &amp; CISA KEV SLA Sandbox (Zero-Upload) — DevPulse Labs</title>
+  <meta name="description" content="100% client-side zero-upload (connect-src 'none') Dockerfile supply-chain hygiene and CISA KEV / CVE SLA analyzer. Catch unpinned images, root containers, curl|sh, hardcoded secrets, and KEV P0/P1 packages instantly in your browser.">
+  <link rel="canonical" href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="Interactive Dockerfile &amp; CISA KEV SLA Sandbox — Zero-Upload Browser Audit">
+  <meta property="og:description" content="Audit Dockerfiles, requirements.txt, and package.json locally in browser (connect-src 'none') for supply-chain risks and CISA KEV P0/P1 remediation SLAs.">
+  <meta property="og:url" content="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Interactive Dockerfile &amp; CISA KEV SLA Sandbox — DevPulse Labs">
+  <meta name="twitter:description" content="Zero-upload browser sandbox testing the exact Dockerfile hygiene and CISA KEV SLA rules from DevPulse AI-Ready PR Gate and DevSecOps Evidence Pack v1.1.">
+  <link rel="stylesheet" href="./demos.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DevPulse Interactive Dockerfile & CISA KEV SLA Sandbox","applicationCategory":"SecurityApplication","operatingSystem":"Any","url":"https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html","description":"100% client-side zero-upload Dockerfile supply-chain linter and CISA KEV remediation SLA analyzer enforced by CSP connect-src 'none'.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="../index.html">
+        <span>DevPulse Labs</span>
+        <span class="csp-pill">CSP connect-src 'none'</span>
+      </a>
+      <nav class="top-nav" aria-label="Demo Navigation">
+        <a href="../index.html">Portal Home</a>
+        <a href="./local-csv-invoice-auditor-sandbox.html">CSV Invoice Demo</a>
+        <a href="../previews/devsecops-compliance-dossier.html">Printable Dossier Preview</a>
+        <a href="../guides/cisa-kev-sbom-soc2-compliance-playbook.html">CISA KEV Playbook</a>
+        <a href="https://havsoul.gumroad.com/l/devsecops-evidence-pack" target="_blank" rel="noopener noreferrer">Evidence Pack ($29/$59)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">Interactive Live Sandbox · Flagship #1</span>
+      <h1>Zero-Upload Dockerfile Supply-Chain &amp; CISA KEV SLA Sandbox</h1>
+      <p>Run the exact deterministic rules from <code>allengoldon/devpulse-ai-ready-pr-gate@v1</code> and <strong>DevSecOps &amp; Vendor KYB Evidence Pack v1.1</strong> directly in browser memory. Load a preset or paste your own <code>Dockerfile</code> + <code>package.json</code> / <code>requirements.txt</code> to inspect line-by-line findings, CISA KEV P0/P1 remediation SLAs, and export JSON or PR-ready Markdown.</p>
+      <div class="trust-bar">
+        <span>Browser-enforced isolation: <code>connect-src 'none'</code></span>
+        <span>Zero uploads · Zero trackers · Supports <code># devpulse-ignore</code></span>
+        <span>Curated offline KEV/CVE snapshot (pair with <code>cisa-kev-nvd-radar-mcp</code> for live 1,200+ KEV feeds)</span>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <div>
+        <section class="panel" aria-label="Dockerfile and Dependency Input">
+          <h2>1. Load Preset or Paste Your Dockerfile &amp; Manifest</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-preset="vulnerable-prod">Preset: Vulnerable Node/Python Prod Dockerfile</button>
+            <button type="button" class="btn" data-preset="hardened-distroless">Preset: Hardened Distroless Pinned Build</button>
+            <button type="button" class="btn" data-preset="agency-python-api">Preset: Legacy Python API</button>
+            <button type="button" class="btn btn-gold" id="btn-run-audit">Run Offline Audit</button>
+          </div>
+
+          <div class="dropzone">
+            <span class="muted">Optional: Load a local <code>Dockerfile</code> from disk (stays in browser memory, never uploaded):</span>
+            <input type="file" id="dockerfile-file" aria-label="Load local Dockerfile">
+          </div>
+
+          <div class="dual-inputs">
+            <div>
+              <label class="field-label" for="dockerfile-input">
+                <span>Dockerfile Source</span>
+                <span class="muted">6 supply-chain rules</span>
+              </label>
+              <textarea id="dockerfile-input" class="code-input" spellcheck="false"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="manifest-input">
+                <span>package.json or requirements.txt</span>
+                <span class="muted">KEV/CVE &amp; pin check</span>
+              </label>
+              <textarea id="manifest-input" class="code-input" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Audit Scorecard and Findings">
+          <h2>2. Deterministic Posture Score &amp; Line-by-Line Findings</h2>
+          <div id="kpi-host" class="kpi-grid"></div>
+          <div id="findings-empty" class="status-banner hidden">PASS — 0 Dockerfile hygiene or curated KEV/CVE findings detected.</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Remediation SLA</th>
+                  <th>Rule / Location</th>
+                  <th>Finding &amp; Remediation</th>
+                </tr>
+              </thead>
+              <tbody id="findings-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Export JSON and Markdown">
+          <h2>3. Export Clean Audit Snippet (JSON / PR Markdown)</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btn-export-json">View JSON</button>
+            <button type="button" class="btn btn-sm" id="btn-export-md">View Markdown PR Comment</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-copy-export">Copy Snippet</button>
+            <button type="button" class="btn btn-sm" id="btn-download-json">Download JSON</button>
+          </div>
+          <div id="copy-status" class="status-banner hidden" role="status"></div>
+          <pre id="export-output" class="export-box"></pre>
+        </section>
+      </div>
+
+      <aside aria-label="White-Label Dossier Preview and Upgrade">
+        <div class="sidebar-card">
+          <span class="kicker">From Sandbox → Board-Ready Evidence</span>
+          <h2>DevSecOps &amp; Vendor KYB Evidence Pack v1.1</h2>
+          <p id="sidebar-live-summary" class="muted"></p>
+          <div class="preview-mock">
+            <strong>What the One-Time Pro Kit ($29/$59) Adds:</strong>
+            <ul>
+              <li>Batch Python 3.9+ CLI scanning entire repos + Dockerfiles + live OSV/CISA KEV/NVD snapshots</li>
+              <li>CycloneDX-1.5 Container SBOM inventory + multi-arch digest drift tracking</li>
+              <li>Domain TLS/SSL, DoH SPF/DMARC/CAA, HTTP Headers &amp; OFAC KYB screening in one dossier</li>
+              <li>Printable White-Label HTML/PDF Compliance Dossier + 40-Question SOC 2 Type II Answer Bank</li>
+              <li>Zero SaaS subscription · 100% source ownership</li>
+            </ul>
+          </div>
+          <div class="cta-stack">
+            <a class="btn btn-primary" href="../previews/devsecops-compliance-dossier.html">Open Printable White-Label Dossier Sample →</a>
+            <a class="btn btn-gold" href="https://havsoul.gumroad.com/l/devsecops-evidence-pack" target="_blank" rel="noopener noreferrer">Get Evidence Pack v1.1 ($29 Solo / $59 Team)</a>
+            <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate" target="_blank" rel="noopener noreferrer">Install Free GitHub Marketplace PR Gate (SARIF)</a>
+            <a class="btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 Solo / $149 Agency · Save 60%+)</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Pair With Live Hosted MCPs (24/7)</h3>
+          <p class="muted">Need live queries against Docker Hub v2 digests, Google OSV <code>/v1/querybatch</code>, and the full 1,200+ CISA KEV catalog inside Cursor, Claude, or VS Code?</p>
+          <div class="cta-stack">
+            <a class="btn btn-sm" href="https://apify.com/devpulse_labs/container-image-osv-dockerhub-radar-mcp" target="_blank" rel="noopener noreferrer">Container Image OSV + Docker Hub MCP →</a>
+            <a class="btn btn-sm" href="https://apify.com/devpulse_labs/cisa-kev-nvd-radar-mcp" target="_blank" rel="noopener noreferrer">CISA KEV &amp; NIST NVD Radar MCP →</a>
+            <a class="btn btn-sm" href="../guides/cisa-kev-sbom-soc2-compliance-playbook.html">Read CISA KEV &amp; SOC 2 Playbook →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <span>DevPulse Labs · Strict CSP <code>default-src 'none'; connect-src 'none'</code> · Zero telemetry</span>
+      <span><a href="../index.html">Portal Home</a> · <a href="./local-csv-invoice-auditor-sandbox.html">CSV Invoice Sandbox</a> · <a href="../llms.txt">llms.txt</a></span>
+    </footer>
+  </main>
+
+  <script src="./devsecops-sandbox-core.js" defer></script>
+  <script src="./devsecops-sandbox-app.js" defer></script>
+</body>
+</html>

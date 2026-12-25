@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevPulse Labs Technical Playbooks &amp; Implementation Guides (8 Guides)</title>
+  <meta name="description" content="Canonical directory of 8 zero-dependency DevSecOps, CISA KEV, MCP SSRF, OpenAPI CI PR Gate, LLM FinOps, EU XRechnung / Japan T-Number, GEO llms.txt, and offline CSV invoice reconciliation playbooks.">
+  <link rel="canonical" href="https://allengoldon.github.io/guides/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="DevPulse Labs Technical Playbooks &amp; Implementation Guides (8 Guides)">
+  <meta property="og:description" content="Canonical directory of 8 zero-dependency DevSecOps, CISA KEV, MCP SSRF, OpenAPI CI PR Gate, LLM FinOps, EU XRechnung / Japan T-Number, GEO llms.txt, and offline CSV invoice reconciliation playbooks.">
+  <meta property="og:url" content="https://allengoldon.github.io/guides/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DevPulse Labs Technical Playbooks &amp; Implementation Guides (8 Guides)">
+  <meta name="twitter:description" content="Canonical directory of 8 zero-dependency DevSecOps, CISA KEV, MCP SSRF, OpenAPI CI PR Gate, LLM FinOps, EU XRechnung / Japan T-Number, GEO llms.txt, and offline CSV invoice reconciliation playbooks.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "DevPulse Labs Technical Playbooks & Implementation Guides (8 Guides)", "url": "https://allengoldon.github.io/guides/", "description": "Canonical directory of 8 zero-dependency DevSecOps, CISA KEV, MCP SSRF, OpenAPI CI PR Gate, LLM FinOps, EU XRechnung / Japan T-Number, GEO llms.txt, and offline CSV invoice reconciliation playbooks.", "dateModified": "2026-12-25", "mainEntity": {"@type": "ItemList", "numberOfItems": 8, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CISA KEV 4-Tier Remediation SLA, CycloneDX SBOM & SOC 2 Vendor KYB Playbook (2026)", "url": "https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html"}, {"@type": "ListItem", "position": 2, "name": "llms.txt, 14 AI Crawler robots.txt Policies & GEO Agency Audit Checklist (2026)", "url": "https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html"}, {"@type": "ListItem", "position": 3, "name": "LLM API Pricing, Prompt Caching ROI & Multi-Provider SLA FinOps Guide (2026)", "url": "https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html"}, {"@type": "ListItem", "position": 4, "name": "Germany 2025–2026 XRechnung 3.0 (EN 16931) & Japan Qualified Invoice (T-Number) Compliance Guide", "url": "https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html"}, {"@type": "ListItem", "position": 5, "name": "Zero-Dependency GitHub Actions PR Gate: OpenAPI Diff, CSP Headers, llms.txt, Dockerfile & SARIF 2.1.0", "url": "https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html"}, {"@type": "ListItem", "position": 6, "name": "Zero-Upload CSV Invoice Reconciliation, Double-Charge Audits & Spreadsheet Formula-Injection Defense (2026)", "url": "https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html"}, {"@type": "ListItem", "position": 7, "name": "Hardening Production MCP Servers: DNS-Pinned SSRF Allowlists, IMDS Blocking & Budget Circuit Breakers (Python Stdlib)", "url": "https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html"}, {"@type": "ListItem", "position": 8, "name": "Stopping OpenAPI 3.x Breaking Changes in CI Pull Requests & VS Code / Cursor (Zero-Dependency Blueprint)", "url": "https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html"}]}}</script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a30; --border:#253359; --text:#eef2ff; --muted:#9fb0d6; --accent:#5eead4; --pro:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
+    nav.crumb { font-size:.88rem; color:var(--muted); margin-bottom:16px; }
+    nav.crumb a { color:var(--accent); text-decoration:none; }
+    h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.2rem); line-height:1.25; }
+    p.lead { color:var(--muted); max-width:860px; margin:0 0 20px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:8px; text-decoration:none; font-weight:650; font-size:.9rem; border:1px solid var(--border); color:var(--text); background:var(--panel); }
+    .btn.primary { background:#0d9488; border-color:#14b8a6; color:#041515; }
+    .btn.gold { background:#d97706; border-color:#f59e0b; color:#111; }
+    h2 { margin:34px 0 14px; font-size:1.3rem; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+    .card { display:flex; flex-direction:column; justify-content:space-between; padding:16px; border-radius:12px; background:var(--panel); border:1px solid var(--border); text-decoration:none; color:var(--text); }
+    .card:hover { border-color:var(--accent); }
+    .card.pro:hover { border-color:var(--pro); }
+    .kicker { display:inline-block; width:fit-content; padding:2px 9px; border-radius:999px; font-size:.73rem; font-weight:700; text-transform:uppercase; background:rgba(94,234,212,.13); color:var(--accent); margin-bottom:8px; }
+    .card.pro .kicker { background:rgba(251,191,36,.13); color:var(--pro); }
+    .card h3 { margin:0 0 8px; font-size:1.02rem; }
+    .card p { margin:0 0 12px; color:var(--muted); font-size:.88rem; }
+    .badge { font-size:.82rem; font-weight:650; color:var(--accent); }
+    .card.pro .badge { color:var(--pro); }
+    footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="https://allengoldon.github.io/">DevPulse Labs Home</a> / Technical Playbooks</nav>
+    <h1>DevPulse Labs Technical Playbooks &amp; Engineering Guides (8 Guides)</h1>
+    <p class="lead">Canonical directory of 8 zero-dependency DevSecOps, CISA KEV, MCP SSRF, OpenAPI CI PR Gate, LLM FinOps, EU XRechnung / Japan T-Number, GEO llms.txt, and offline CSV invoice reconciliation playbooks.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html">Try Dockerfile &amp; KEV Sandbox →</a>
+      <a class="btn primary" href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html">Try CSV Invoice Sandbox →</a>
+      <a class="btn gold" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">All-Access Bundle ($99 / $149)</a>
+      <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate">GitHub Marketplace PR Gate (Free)</a>
+    </div>
+
+    <h2>1. All 8 Technical Playbooks &amp; Compliance Guides</h2>
+    <div class="grid">
+        <a class="card" href="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html">
+          <span class="kicker">DevSecOps &amp; SOC 2</span>
+          <h3>CISA KEV 4-Tier Remediation SLA, CycloneDX SBOM &amp; SOC 2 Vendor KYB Playbook (2026)</h3>
+          <p>Deterministic DevSecOps playbook mapping CISA Known Exploited Vulnerabilities (KEV), Docker Hub multi-arch digest drift, CycloneDX 1.5 SBOMs, and 40-question SOC 2 Type II vendor KYB dossiers.</p>
+          <span class="badge">Read Playbook ($29 Solo / $59 Team) →</span>
+        </a>
+        <a class="card" href="https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html">
+          <span class="kicker">AI Search &amp; GEO</span>
+          <h3>llms.txt, 14 AI Crawler robots.txt Policies &amp; GEO Agency Audit Checklist (2026)</h3>
+          <p>Technical GEO (Generative Engine Optimization) guide covering llmstxt.org conventions, SPA Soft-404 traps, 14 AI search vs. training crawler robots.txt rules, and Schema.org JSON-LD validation.</p>
+          <span class="badge">Read Playbook ($29 Solo / $59 Agency) →</span>
+        </a>
+        <a class="card" href="https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html">
+          <span class="kicker">AI FinOps &amp; SRE</span>
+          <h3>LLM API Pricing, Prompt Caching ROI &amp; Multi-Provider SLA FinOps Guide (2026)</h3>
+          <p>Engineering FinOps guide for benchmarking OpenRouter &amp; LiteLLM model pricing spreads (22.9x+), calculating Prompt Caching &amp; 50% Batch API ROI, and monitoring multi-provider Statuspage v2 SLAs.</p>
+          <span class="badge">Read Playbook ($39 Solo / $79 Team) →</span>
+        </a>
+        <a class="card" href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html">
+          <span class="kicker">EU / DE / JP Tax Compliance</span>
+          <h3>Germany 2025–2026 XRechnung 3.0 (EN 16931) &amp; Japan Qualified Invoice (T-Number) Compliance Guide</h3>
+          <p>Deterministic validation guide for German B2B E-Rechnung (XRechnung 3.0 UBL/CII XML, Leitweg-ID Mod 97-10, USt-IdNr Mod 11,10) and Japan Qualified Invoice System (NTA T+13 check digit &amp; 10%/8% single-rounding rule).</p>
+          <span class="badge">Read Playbook ($39 Solo / $79 Team) →</span>
+        </a>
+        <a class="card" href="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html">
+          <span class="kicker">CI/CD &amp; GitHub Actions</span>
+          <h3>Zero-Dependency GitHub Actions PR Gate: OpenAPI Diff, CSP Headers, llms.txt, Dockerfile &amp; SARIF 2.1.0</h3>
+          <p>Drop-in GitHub Actions CI/CD blueprint using DevPulse AI-Ready PR Gate v0.2.0 to catch OpenAPI 3.x breaking changes, weak CSP/HSTS headers, AI-bot blocks, hardcoded secrets, and Dockerfile risks with native SARIF 2.1.0 Code Scanning.</p>
+          <span class="badge">Read Playbook ($99 Solo / $149 Agency) →</span>
+        </a>
+        <a class="card" href="https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html">
+          <span class="kicker">Local Finance Ops &amp; CSV Safety</span>
+          <h3>Zero-Upload CSV Invoice Reconciliation, Double-Charge Audits &amp; Spreadsheet Formula-Injection Defense (2026)</h3>
+          <p>Practical bookkeeping and Ops guide for auditing US/EU/JP supplier invoice and payout CSVs 100% locally (CSP connect-src &#x27;none&#x27;): integer-cent math, 3-day near-duplicate detection, EU 1.234,56 € normalization, and neutralizing =HYPERLINK / DDE formula injection.</p>
+          <span class="badge">Read Playbook ($29 Pro / $79 Team) →</span>
+        </a>
+        <a class="card" href="https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html">
+          <span class="kicker">MCP Security &amp; AI Engineering</span>
+          <h3>Hardening Production MCP Servers: DNS-Pinned SSRF Allowlists, IMDS Blocking &amp; Budget Circuit Breakers (Python Stdlib)</h3>
+          <p>Security architecture playbook for AI engineers deploying Model Context Protocol (MCP) servers: stopping AWS/GCP/Azure IMDS (169.254.169.254), IPv4-mapped IPv6 bypasses, 302 redirect SSRF, DNS rebinding, and runaway agent loops in zero-dependency Python 3.9+.</p>
+          <span class="badge">Read Playbook ($29 Starter / $49 Pro Commercial) →</span>
+        </a>
+        <a class="card" href="https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html">
+          <span class="kicker">API Governance &amp; CI/CD</span>
+          <h3>Stopping OpenAPI 3.x Breaking Changes in CI Pull Requests &amp; VS Code / Cursor (Zero-Dependency Blueprint)</h3>
+          <p>API platform engineering guide to catching deleted endpoints, newly required request fields, narrowed enums, and removed response properties before merge using zero-dependency OpenAPI 3.x / Swagger 2.0 AST diffing, SARIF 2.1.0, and IDE diagnostics.</p>
+          <span class="badge">Read Playbook ($29 Solo / $59 Team) →</span>
+        </a>
+    </div>
+
+    <h2>2. Zero-Upload Interactive Live Demos (2 Sandboxes)</h2>
+    <div class="grid">
+        <a class="card" href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html">
+          <span class="kicker">Interactive Sandbox · CSP connect-src 'none'</span>
+          <h3>Interactive Dockerfile Supply-Chain &amp; CISA KEV SLA Sandbox</h3>
+          <p>Zero-upload (connect-src &#x27;none&#x27;) Dockerfile 6-rule audit + package.json/requirements.txt KEV P0/P1 SLA scoring + JSON/Markdown export.</p>
+          <span class="badge">Launch Dockerfile &amp; KEV Sandbox →</span>
+        </a>
+        <a class="card" href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html">
+          <span class="kicker">Interactive Sandbox · CSP connect-src 'none'</span>
+          <h3>Interactive Local CSV &amp; Invoice Instant Auditor Sandbox</h3>
+          <p>Zero-upload (connect-src &#x27;none&#x27;) US/EU (1.234,56 €)/JP (¥) invoice CSV auditor: 7 deterministic checks + =HYPERLINK formula-injection neutralization.</p>
+          <span class="badge">Launch CSV Invoice Sandbox →</span>
+        </a>
+    </div>
+
+    <h2>3. Printable White-Label Deliverable Previews (5 Samples)</h2>
+    <div class="grid">
+        <a class="card pro" href="https://allengoldon.github.io/previews/devsecops-compliance-dossier.html">
+          <span class="kicker">Printable White-Label Sample</span>
+          <h3>DevSecOps &amp; Vendor KYB Compliance Dossier (v1.1)</h3>
+          <p>Container/Docker CycloneDX-1.5 SBOM + CISA KEV 4-Tier Emergency SLA + 40-Q SOC 2 Bank</p>
+          <span class="badge">Open Printable Preview ($29 Solo / $59 Team) →</span>
+        </a>
+        <a class="card pro" href="https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html">
+          <span class="kicker">Printable White-Label Sample</span>
+          <h3>AI Search (llms.txt) &amp; GEO Agency Audit Report</h3>
+          <p>Client-ready 0-100 AI Search Readiness, llms.txt, robots.txt 14-Bot Policy &amp; TLS Scorecard</p>
+          <span class="badge">Open Printable Preview ($29 Solo / $59 Agency) →</span>
+        </a>
+        <a class="card pro" href="https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html">
+          <span class="kicker">Printable White-Label Sample</span>
+          <h3>AI Engineering FinOps &amp; Provider SLA CFO Dossier</h3>
+          <p>Multi-model LLM token cost spread (22.9x), Prompt Caching ROI &amp; Live Provider SLA Matrix</p>
+          <span class="badge">Open Printable Preview ($39 Solo / $79 Team) →</span>
+        </a>
+        <a class="card pro" href="https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html">
+          <span class="kicker">Printable White-Label Sample</span>
+          <h3>EU XRechnung EN 16931 &amp; Japan T-Number E-Invoice Audit</h3>
+          <p>Batch UBL/CII XML, German Leitweg-ID/USt-IdNr &amp; Japan T+13 Tax Compliance Audit Ledger</p>
+          <span class="badge">Open Printable Preview ($39 Solo / $79 Team) →</span>
+        </a>
+        <a class="card pro" href="https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html">
+          <span class="kicker">Printable White-Label Sample</span>
+          <h3>US Regulatory SEC EDGAR, Federal Register &amp; OFAC Dossier</h3>
+          <p>Executive regulatory brief combining SEC 8-K/XBRL, Federal Register deadlines &amp; OFAC KYB hits</p>
+          <span class="badge">Open Printable Preview ($49 Solo / $99 Team) →</span>
+        </a>
+    </div>
+
+    <footer>
+      <p><a href="https://allengoldon.github.io/">DevPulse Labs Portal</a> · <a href="https://allengoldon.github.io/llms.txt">llms.txt</a> · <a href="https://allengoldon.github.io/sitemap.xml">sitemap.xml</a> · <a href="https://apify.com/devpulse_labs">23 Live Apify MCPs</a> · <a href="https://havsoul.gumroad.com/">Gumroad Storefront</a> · Updated 2026-12-25</p>
+    </footer>
+  </div>
+</body>
+</html>

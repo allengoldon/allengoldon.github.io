@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stopping OpenAPI 3.x Breaking Changes in CI Pull Requests &amp; VS Code / Cursor (Zero-Dependency Blueprint) — DevPulse Labs</title>
+  <meta name="description" content="API platform engineering guide to catching deleted endpoints, newly required request fields, narrowed enums, and removed response properties before merge using zero-dependency OpenAPI 3.x / Swagger 2.0 AST diffing, SARIF 2.1.0, and IDE diagnostics.">
+  <link rel="canonical" href="https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="Stopping OpenAPI 3.x Breaking Changes in CI Pull Requests &amp; VS Code / Cursor (Zero-Dependency Blueprint)">
+  <meta property="og:description" content="API platform engineering guide to catching deleted endpoints, newly required request fields, narrowed enums, and removed response properties before merge using zero-dependency OpenAPI 3.x / Swagger 2.0 AST diffing, SARIF 2.1.0, and IDE diagnostics.">
+  <meta property="og:url" content="https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Stopping OpenAPI 3.x Breaking Changes in CI Pull Requests &amp; VS Code / Cursor (Zero-Dependency Blueprint)">
+  <meta name="twitter:description" content="API platform engineering guide to catching deleted endpoints, newly required request fields, narrowed enums, and removed response properties before merge using zero-dependency OpenAPI 3.x / Swagger 2.0 AST diffing, SARIF 2.1.0, and IDE diagnostics.">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Stopping OpenAPI 3.x Breaking Changes in CI Pull Requests & VS Code / Cursor (Zero-Dependency Blueprint)", "description": "API platform engineering guide to catching deleted endpoints, newly required request fields, narrowed enums, and removed response properties before merge using zero-dependency OpenAPI 3.x / Swagger 2.0 AST diffing, SARIF 2.1.0, and IDE diagnostics.", "url": "https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}, "publisher": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do naive JSON-diff tools miss real OpenAPI breaking changes?", "acceptedAnswer": {"@type": "Answer", "text": "Line-by-line or raw JSON diffs produce false positives on key reordering and description edits while missing actual breaking changes hidden behind `$ref` indirection, `allOf` inheritance, or request-vs-response variance rules."}}, {"@type": "Question", "name": "What does DevPulse MCP & OpenAPI Guardian Pro ($29/$59) add on top of the free studio and GitHub Action?", "acceptedAnswer": {"@type": "Answer", "text": "Guardian Pro unlocks full white-label HTML/Markdown PR & Workspace Guardian briefings, native SARIF 2.1.0 IDE export, Dockerfile supply-chain remediation templates, 23 live Apify + 11 uvx MCP workspace presets, and reusable release-note generators with one-time commercial licensing."}}]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DevPulse MCP & OpenAPI Guardian Pro", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "url": "https://allengoldon.github.io/openapi-diff-studio/", "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro"}}]</script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a30; --border:#253359; --text:#eef2ff; --muted:#9fb0d6; --accent:#5eead4; --pro:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    nav.crumb { font-size:.88rem; color:var(--muted); margin-bottom:16px; }
+    nav.crumb a { color:var(--accent); text-decoration:none; }
+    .kicker { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; text-transform:uppercase; background:rgba(94,234,212,.14); color:var(--accent); margin-bottom:10px; }
+    h1 { margin:0 0 12px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.25; }
+    p.lead { color:var(--muted); font-size:1.02rem; margin:0 0 20px; }
+    .cta-box { padding:18px 20px; border-radius:12px; background:linear-gradient(135deg,#111d38,#1b2b52); border:1px solid #35508f; margin:20px 0 28px; }
+    .cta-box strong { color:#fff; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.9rem; border:1px solid var(--border); color:var(--text); background:var(--panel); }
+    .btn.primary { background:#0d9488; border-color:#14b8a6; color:#041515; }
+    .btn.gold { background:#d97706; border-color:#f59e0b; color:#111; }
+    h2 { margin:32px 0 12px; font-size:1.3rem; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    pre { background:#070b16; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; line-height:1.5; color:#dbeafe; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin:12px 0 20px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:.88rem; vertical-align:top; }
+    th { background:#172240; color:var(--muted); }
+    ul.check { padding-left:20px; }
+    ul.check li { margin-bottom:10px; }
+    details.faq { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:10px; }
+    details.faq summary { font-weight:700; cursor:pointer; }
+    details.faq p { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:.86rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="https://allengoldon.github.io/">DevPulse Labs Home</a> / <a href="https://allengoldon.github.io/#guides">Technical Playbooks</a> / API Governance &amp; CI/CD</nav>
+    <span class="kicker">API Governance &amp; CI/CD · Zero-Dependency Playbook</span>
+    <h1>Stopping OpenAPI 3.x Breaking Changes in CI Pull Requests &amp; VS Code / Cursor (Zero-Dependency Blueprint)</h1>
+    <p class="lead">API platform engineering guide to catching deleted endpoints, newly required request fields, narrowed enums, and removed response properties before merge using zero-dependency OpenAPI 3.x / Swagger 2.0 AST diffing, SARIF 2.1.0, and IDE diagnostics.</p>
+
+    <section class="cta-box" aria-label="Interactive Preview and Commercial Kit">
+      <div><strong>Try Real Output First (Zero SaaS Lock-In):</strong> Inspect a sanitized, print-to-PDF white-label sample generated by <code>DevPulse MCP &amp; OpenAPI Guardian Pro</code>, test our free zero-upload browser studio, or unlock one-time source ownership.</div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://allengoldon.github.io/openapi-diff-studio/">Try Free Zero-Upload OpenAPI Diff Studio →</a>
+        <a class="btn primary" href="https://github.com/allengoldon/devpulse-mcp-openapi-vscode-extension">VS Code / Cursor Extension v0.2.0 →</a>
+        <a class="btn gold" href="https://havsoul.gumroad.com/l/devpulse-mcp-openapi-guardian-pro">Get Kit ($29 Solo / $59 Team)</a>
+        <a class="btn" href="https://allengoldon.github.io/mcp-github-action-pr-gate-studio/">Free PR Gate Workflow Builder</a>
+        <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate">GitHub Marketplace PR Gate (Free)</a>
+        <a class="btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">All-Access Bundle ($99/$149)</a>
+      </div>
+    </section>
+
+    <h2>1. Reference Matrix — Breaking vs. Non-Breaking OpenAPI 3.x Contract Changes Matrix</h2>
+    <table>
+      <thead>
+        <tr><th>Schema / Endpoint Mutation</th><th>Direction</th><th>Classification</th><th>Recommended Gate Action</th></tr>
+      </thead>
+      <tbody>
+          <tr><td>Deleted path or HTTP method (`DELETE /v1/orders`)</td><td>Request &amp; Client</td><td>BREAKING (`CRITICAL`)</td><td>Block PR merge; require version bump or deprecation sunset header</td></tr>
+          <tr><td>New required request body field / parameter</td><td>Request (Contravariant)</td><td>BREAKING (`HIGH`)</td><td>Block PR merge; make field optional with server default</td></tr>
+          <tr><td>Narrowed request enum or stricter type (`string` -&gt; `integer`)</td><td>Request</td><td>BREAKING (`HIGH`)</td><td>Block PR merge; accept legacy enum during migration window</td></tr>
+          <tr><td>Removed response property or narrowed response type</td><td>Response (Covariant)</td><td>BREAKING (`HIGH`)</td><td>Block PR merge; additive fields only inside minor versions</td></tr>
+          <tr><td>Added optional request property or new response field</td><td>Additive</td><td>NON-BREAKING (`INFO`)</td><td>Allow merge; log in automated `BREAKING-CHANGES.md` release notes</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Copy-Paste Quick Start (CLI / Workflow / Policy)</h2>
+    <pre><code># 1. Drop-in GitHub Actions OpenAPI + Security Headers + Dockerfile PR Gate
+- uses: allengoldon/devpulse-ai-ready-pr-gate@v1
+  with:
+    openapi-base: &#x27;specs/openapi-base.yaml&#x27;
+    openapi-head: &#x27;specs/openapi-head.yaml&#x27;
+    fail-on: &#x27;breaking,headers,secrets,dockerfile&#x27;
+    output-sarif: &#x27;devpulse-pr-gate.sarif&#x27;
+
+# 2. Continuous 24/7 third-party API changelog + OpenAPI AST diff via MCP
+uvx --from git+https://github.com/allengoldon/api-changelog-breaking-monitor \
+  api-changelog-breaking-monitor --mcp</code></pre>
+
+    <h2>3. Production Implementation Checklist</h2>
+    <ul class="check">
+        <li>Resolve local `$ref` pointers and merge `allOf` compositions before comparing base vs. head schemas so indirect breaking changes inside shared DTO components never slip past diff checks.</li>
+        <li>Run pre-commit checks inside VS Code, Cursor, or Windsurf using DevPulse Workspace Guardian v0.2.0 so engineers see breaking-change diagnostics right in the Problems panel.</li>
+        <li>Enforce `allengoldon/devpulse-ai-ready-pr-gate@v1` in GitHub Actions with `output-sarif` so breaking API contracts, weak CSP headers, and Dockerfile risks appear inline on pull requests.</li>
+        <li>Pair pre-merge OpenAPI gating with `api-changelog-breaking-monitor` MCP (live on Apify &amp; `uvx`) to detect unannounced upstream vendor API regressions continuously.</li>
+    </ul>
+
+    <h2>4. Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>Why do naive JSON-diff tools miss real OpenAPI breaking changes?</summary>
+        <p>Line-by-line or raw JSON diffs produce false positives on key reordering and description edits while missing actual breaking changes hidden behind `$ref` indirection, `allOf` inheritance, or request-vs-response variance rules.</p>
+      </details>
+      <details class="faq" open>
+        <summary>What does DevPulse MCP &amp; OpenAPI Guardian Pro ($29/$59) add on top of the free studio and GitHub Action?</summary>
+        <p>Guardian Pro unlocks full white-label HTML/Markdown PR &amp; Workspace Guardian briefings, native SARIF 2.1.0 IDE export, Dockerfile supply-chain remediation templates, 23 live Apify + 11 uvx MCP workspace presets, and reusable release-note generators with one-time commercial licensing.</p>
+      </details>
+
+    <footer>
+      <p><strong>More DevPulse Playbooks:</strong> <a href="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html">CISA KEV SLA, Container SBOM &amp; SOC 2 Playbook</a> · <a href="https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html">llms.txt &amp; AI Search GEO Agency Audit Guide</a> · <a href="https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html">LLM API FinOps, Caching ROI &amp; Provider SLA Guide</a> · <a href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html">EU XRechnung EN 16931 &amp; Japan T-Number E-Invoice Guide</a> · <a href="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html">GitHub Actions SARIF 2.1.0 &amp; Dockerfile PR Gate Guide</a> · <a href="https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html">Zero-Upload CSV Invoice Reconciliation &amp; Formula-Safety Guide</a> · <a href="https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html">Production MCP SSRF, DNS Pinning &amp; Guardrails Guide</a></p>
+      <p><a href="https://allengoldon.github.io/">DevPulse Labs Portal</a> · <a href="https://allengoldon.github.io/guides/">All 8 Playbooks</a> · <a href="https://allengoldon.github.io/llms.txt">llms.txt</a> · <a href="https://apify.com/devpulse_labs">23 Live Apify MCPs</a> · <a href="https://havsoul.gumroad.com/">Gumroad Storefront</a> · Updated 2026-12-25 · Zero trackers &amp; zero PII.</p>
+    </footer>
+  </div>
+</body>
+</html>

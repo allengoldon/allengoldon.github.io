@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Local CSV &amp; Invoice Instant Auditor — Interactive Zero-Upload Demo | DevPulse Labs</title>
+  <meta name="description" content="100% client-side zero-upload (connect-src 'none') interactive browser demo of Local CSV & Invoice Instant Auditor. Catch exact duplicates, duplicate invoice IDs, 3-day double charges, EU 1.234,56 € / JP ¥ anomalies, and Excel formula injection locally.">
+  <link rel="canonical" href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="Local CSV &amp; Invoice Instant Auditor — Interactive Zero-Upload Demo">
+  <meta property="og:description" content="Drop a US, EU, or Japan invoice CSV locally in browser (CSP connect-src 'none') to detect duplicates, double charges, tax anomalies, and formula injection with zero server uploads.">
+  <meta property="og:url" content="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Local CSV &amp; Invoice Instant Auditor — Zero-Upload Browser Sandbox">
+  <meta name="twitter:description" content="Test all 7 deterministic invoice CSV anomaly checks + formula-injection sanitization locally before installing our offline Chrome Extension or Pro Kit.">
+  <link rel="stylesheet" href="./demos.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Local CSV & Invoice Instant Auditor Interactive Sandbox","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html","description":"Zero-upload client-side CSV invoice & payout anomaly auditor enforced by CSP connect-src 'none'. Detects duplicates, 3-day near-duplicates, tax errors, IQR outliers, and spreadsheet formula injection.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="../index.html">
+        <span>DevPulse Labs</span>
+        <span class="csp-pill">CSP connect-src 'none'</span>
+      </a>
+      <nav class="top-nav" aria-label="Demo Navigation">
+        <a href="../index.html">Portal Home</a>
+        <a href="./devsecops-dockerfile-kev-sandbox.html">DevSecOps KEV Demo</a>
+        <a href="../guides/local-csv-invoice-reconciliation-zero-upload-guide.html">CSV Reconciliation Guide</a>
+        <a href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff" target="_blank" rel="noopener noreferrer">Chrome Web Store (Free)</a>
+        <a href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="noopener noreferrer">Pro Kit ($29/$79)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">Interactive Live Sandbox · Flagship #2</span>
+      <h1>Local CSV &amp; Invoice Instant Auditor — Zero-Upload Browser Sandbox</h1>
+      <p>Try the deterministic engine behind our offline Manifest V3 Chrome Extension directly in your browser. Load realistic US, German/EU (<code>1.234,56 €</code>), or Japanese (<code>¥</code>) supplier invoice CSVs — or drop your own local CSV — to catch exact duplicates, duplicate invoice IDs, 3-day near-duplicate double charges, tax-exceeds-amount errors, IQR outliers, ragged columns, and spreadsheet formula injection (<code>=HYPERLINK(...)</code>) instantaneously with <strong>zero server uploads</strong>.</p>
+      <div class="trust-bar">
+        <span>Browser-enforced zero upload: <code>connect-src 'none'</code></span>
+        <span>Integer-cent arithmetic (no IEEE-754 float drift)</span>
+        <span>Auto-detects <code>,</code> / <code>;</code> / <code>TAB</code> + EN / DE / JA column headers</span>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <div>
+        <section class="panel" aria-label="Invoice CSV Input">
+          <h2>1. Load a Realistic Multi-Currency Preset or Drop Your Own CSV</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-csv-preset="us-payouts">US Invoices + Formula Injection</button>
+            <button type="button" class="btn" data-csv-preset="eu-german-b2b">EU / DE Semicolon (1.234,56 €)</button>
+            <button type="button" class="btn" data-csv-preset="jp-supplier-ledger">Japan Ledger (JPY ¥ · JA Headers)</button>
+            <button type="button" class="btn btn-gold" id="btn-run-csv-audit">Run All 7 Checks + Formula Guard</button>
+          </div>
+
+          <div id="csv-dropzone" class="dropzone">
+            <span class="muted">Drop a local <code>.csv</code> file here or choose from disk (processed 100% locally via <code>FileReader</code>):</span>
+            <input type="file" id="csv-file-input" accept=".csv,.tsv,.txt" aria-label="Load local CSV file">
+          </div>
+
+          <label class="field-label" for="csv-input">
+            <span>Invoice / Payout CSV Content</span>
+            <span class="muted">RFC 4180 · UTF-8 BOM safe</span>
+          </label>
+          <textarea id="csv-input" class="code-input" spellcheck="false"></textarea>
+        </section>
+
+        <section class="panel" aria-label="Audit Scorecard and Flagged Rows">
+          <h2>2. Instant Audit Scorecard &amp; Highlighted Flagged Rows</h2>
+          <div id="csv-kpi-host" class="kpi-grid"></div>
+          <p id="csv-currency-summary" class="muted"></p>
+          <div id="csv-issues-empty" class="status-banner hidden">CLEAN — 0 duplicate, tax, outlier, ragged-row, or formula-injection issues detected.</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Row</th>
+                  <th>Severity</th>
+                  <th>Rule Code</th>
+                  <th>Deterministic Finding</th>
+                </tr>
+              </thead>
+              <tbody id="csv-issues-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Sanitized Clean CSV Output">
+          <h2>3. Export Formula-Safe, Deduplicated UTF-8 BOM CSV &amp; JSON</h2>
+          <p class="muted">Exact duplicate rows are removed, dates normalize to ISO <code>YYYY-MM-DD</code>, EU/US numbers normalize cleanly, and dangerous formula cells (<code>=</code>, <code>+</code>, <code>@</code>) are neutralized with a leading apostrophe before Excel opens them.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-download-clean-csv">Download Excel-Safe Clean CSV (UTF-8 BOM)</button>
+            <button type="button" class="btn btn-sm" id="btn-download-csv-json">Download Audit JSON</button>
+          </div>
+          <div id="csv-export-status" class="status-banner hidden" role="status"></div>
+          <pre id="csv-clean-preview" class="export-box"></pre>
+        </section>
+      </div>
+
+      <aside aria-label="Install Chrome Extension or Unlock Pro">
+        <div class="sidebar-card">
+          <span class="kicker">Install Free Extension or Buy Out Pro</span>
+          <h2>Local CSV &amp; Invoice Instant Auditor</h2>
+          <p id="csv-sidebar-summary" class="muted"></p>
+          <div class="preview-mock">
+            <strong>Free Chrome Extension vs. Pro Kit ($29 Pro / $79 Team):</strong>
+            <ul>
+              <li><strong>Free Chrome MV3 Extension:</strong> All 7 checks up to 500 rows, Tax/VAT breakdown, clean CSV/JSON/PDF export, offline side-panel</li>
+              <li><strong>Pro Kit ($29 one-time / $79 5-Seat Team):</strong> Unlimited <strong>100,000+ rows</strong>, full <strong>2-file Bank-vs-Invoice reconciliation</strong> &amp; discrepancy CSV export</li>
+              <li>Self-contained <strong>White-Label Client HTML/PDF deliverables</strong> with custom branding</li>
+              <li>Offline checksum-verified license key (<code>LCAI-PRO-...</code>) — zero monthly SaaS fee</li>
+            </ul>
+          </div>
+          <div class="cta-stack">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff" target="_blank" rel="noopener noreferrer">Install Free Chrome Extension →</a>
+            <a class="btn btn-gold" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="noopener noreferrer">Unlock Pro Kit ($29 Pro / $79 Team)</a>
+            <a class="btn" href="../guides/local-csv-invoice-reconciliation-zero-upload-guide.html">Read Offline Reconciliation &amp; Formula-Safety Guide</a>
+            <a class="btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 / $149 · Save 60%+)</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Companion Offline Chrome Extension</h3>
+          <p class="muted">Extracting messy supplier tables or technical docs into Excel-safe CSV, Markdown, or JSON first? Pair with <strong>Web Table &amp; Docs Clipper</strong> (100% offline MV3, EN/JA/DE).</p>
+          <div class="cta-stack">
+            <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko" target="_blank" rel="noopener noreferrer">Web Table &amp; Docs Clipper (Chrome Web Store) →</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/web-table-docs-clipper-pro" target="_blank" rel="noopener noreferrer">Web Table &amp; Docs Clipper Pro ($19 / $49) →</a>
+            <a class="btn btn-sm" href="https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/" target="_blank" rel="noopener noreferrer">EU XRechnung &amp; Japan T-Number Studio →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <span>DevPulse Labs · Strict CSP <code>default-src 'none'; connect-src 'none'</code> · Zero telemetry</span>
+      <span><a href="../index.html">Portal Home</a> · <a href="./devsecops-dockerfile-kev-sandbox.html">DevSecOps KEV Sandbox</a> · <a href="../llms.txt">llms.txt</a></span>
+    </footer>
+  </main>
+
+  <script src="./csv-auditor-sandbox-core.js" defer></script>
+  <script src="./csv-auditor-sandbox-app.js" defer></script>
+</body>
+</html>
