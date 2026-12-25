@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>インボイス制度（T+13桁）・消費税端数処理・経理CSV数式インジェクションをサーバー送信なしで自動検証する実装ガイド — DevPulse Labs</title>
+  <meta name="description" content="国税庁インボイス制度の登録番号（T+13桁法人番号チェックデジット）、10%/8%「1インボイス税率ごと1回」端数処理ルール、経理CSVの数式インジェクション防御をconnect-src &#x27;none&#x27;完全ローカル環境で検証する技術リファレンス。">
+  <link rel="canonical" href="https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="インボイス制度（T+13桁）・消費税端数処理・経理CSV数式インジェクションをサーバー送信なしで自動検証する実装ガイド">
+  <meta property="og:description" content="国税庁インボイス制度の登録番号（T+13桁法人番号チェックデジット）、10%/8%「1インボイス税率ごと1回」端数処理ルール、経理CSVの数式インジェクション防御をconnect-src &#x27;none&#x27;完全ローカル環境で検証する技術リファレンス。">
+  <meta property="og:url" content="https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="インボイス制度（T+13桁）・消費税端数処理・経理CSV数式インジェクションをサーバー送信なしで自動検証する実装ガイド">
+  <meta name="twitter:description" content="国税庁インボイス制度の登録番号（T+13桁法人番号チェックデジット）、10%/8%「1インボイス税率ごと1回」端数処理ルール、経理CSVの数式インジェクション防御をconnect-src &#x27;none&#x27;完全ローカル環境で検証する技術リファレンス。">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "インボイス制度（T+13桁）・消費税端数処理・経理CSV数式インジェクションをサーバー送信なしで自動検証する実装ガイド", "description": "国税庁インボイス制度の登録番号（T+13桁法人番号チェックデジット）、10%/8%「1インボイス税率ごと1回」端数処理ルール、経理CSVの数式インジェクション防御をconnect-src 'none'完全ローカル環境で検証する技術リファレンス。", "url": "https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html", "inLanguage": "ja", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}, "publisher": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "個人事業主のインボイス登録番号も法人番号チェックデジット計算で検証できますか？", "acceptedAnswer": {"@type": "Answer", "text": "個人事業主には法人番号とは無関係な13桁が割り当てられるため、形式チェック（T+13桁）は可能ですが、最終的な登録有効性の確認は国税庁インボイス公表サイト／Web-API と併用してください。法人取引先の入力ミスはローカル検算で即座に防止できます。"}}, {"@type": "Question", "name": "請求書や銀行 CSV をブラウザツールに読み込ませても外部サーバーへ送信されませんか？", "acceptedAnswer": {"@type": "Answer", "text": "一切送信されません。DevPulse の検証スタジオ・CSV サンドボックスおよび 267+ ユーザー利用中の Chrome 拡張機能はすべて Content-Security-Policy connect-src 'none' を強制しており、完全ローカルメモリ内で処理します。"}}, {"@type": "Question", "name": "無料ツールと買い切り Pro キット（$29〜$79）の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "無料ブラウザツールは単発検証向けです。買い切りキット（EU/JP E-Invoice Kit $39/$79 または Local CSV Auditor Pro $29/$79、全収録 All-Access Bundle $99/$149）は月額課金なしで大量フォルダ一括 Python CLI、2ファイル銀行突合、日英独ホワイトラベル監査レポート出力を解放します。"}}]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "2025-2026 EU XRechnung EN 16931 & Japan Qualified Invoice Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "url": "https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html", "offers": {"@type": "Offer", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack"}}]</script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a30; --border:#253359; --text:#eef2ff; --muted:#9fb0d6; --accent:#5eead4; --pro:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    nav.crumb { font-size:.88rem; color:var(--muted); margin-bottom:16px; }
+    nav.crumb a { color:var(--accent); text-decoration:none; }
+    .kicker { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; text-transform:uppercase; background:rgba(94,234,212,.14); color:var(--accent); margin-bottom:10px; }
+    h1 { margin:0 0 12px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.25; }
+    p.lead { color:var(--muted); font-size:1.02rem; margin:0 0 20px; }
+    .cta-box { padding:18px 20px; border-radius:12px; background:linear-gradient(135deg,#111d38,#1b2b52); border:1px solid #35508f; margin:20px 0 28px; }
+    .cta-box strong { color:#fff; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.9rem; border:1px solid var(--border); color:var(--text); background:var(--panel); }
+    .btn.primary { background:#0d9488; border-color:#14b8a6; color:#041515; }
+    .btn.gold { background:#d97706; border-color:#f59e0b; color:#111; }
+    h2 { margin:32px 0 12px; font-size:1.3rem; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    pre { background:#070b16; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; line-height:1.5; color:#dbeafe; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin:12px 0 20px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:.88rem; vertical-align:top; }
+    th { background:#172240; color:var(--muted); }
+    ul.check { padding-left:20px; }
+    ul.check li { margin-bottom:10px; }
+    details.faq { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:10px; }
+    details.faq summary { font-weight:700; cursor:pointer; }
+    details.faq p { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:.86rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="https://allengoldon.github.io/">DevPulse Labs Home</a> / <a href="https://allengoldon.github.io/guides/">Technical Playbooks</a> / JA · インボイス制度 &amp; 経理監査</nav>
+    <span class="kicker">JA · インボイス制度 &amp; 経理監査 · CSP connect-src 'none'</span>
+    <h1>インボイス制度（T+13桁）・消費税端数処理・経理CSV数式インジェクションをサーバー送信なしで自動検証する実装ガイド</h1>
+    <p class="lead">国税庁インボイス制度の登録番号（T+13桁法人番号チェックデジット）、10%/8%「1インボイス税率ごと1回」端数処理ルール、経理CSVの数式インジェクション防御をconnect-src &#x27;none&#x27;完全ローカル環境で検証する技術リファレンス。</p>
+
+    <section class="cta-box" aria-label="Interactive Preview and Commercial Kit">
+      <div><strong>まずは登録不要・完全ローカルでお試しください（月額課金なし）：</strong> <code>2025-2026 EU XRechnung EN 16931 &amp; Japan Qualified Invoice Kit</code> が出力する印刷対応サンプルレポートの確認、無料ブラウザスタジオでの検証、または買い切り一括 CLI の導入が可能です。</div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html">印刷対応・監査レポートサンプルを見る →</a>
+        <a class="btn primary" href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html">無料 CSV 請求書監査サンドボックスを開く →</a>
+        <a class="btn gold" href="https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack">買い切りキットを見る ($39 Solo / $79 Team)</a>
+        <a class="btn" href="https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/ja/">無料 インボイス T番号検証スタジオ</a>
+        <a class="btn" href="https://allengoldon.github.io/jp-de-freelance-tools/ja/">無料 日本フリーランス税金・電帳法ツール</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff">Chrome 拡張機能（267+ ユーザー利用中）</a>
+        <a class="btn" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro">CSV 監査 Pro ($29 / $79)</a>
+        <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate">GitHub Marketplace PR Gate (Free)</a>
+        <a class="btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">All-Access Bundle ($99/$149)</a>
+      </div>
+    </section>
+
+    <h2>1. 検証リファレンス一覧 — 日本インボイス制度・経理 CSV ローカル監査の重要チェック項目</h2>
+    <table>
+      <thead>
+        <tr><th>検証カテゴリ</th><th>法令・仕様要件</th><th>決定論的チェックロジック</th><th>実務で多発する不備・差戻し原因</th></tr>
+      </thead>
+      <tbody>
+          <tr><td>登録番号（法人）</td><td>`T` + 13桁法人番号（国税庁）</td><td>最下位桁から重み `1, 2` 交互和 -&gt; `9 - (sum % 9)`（左端1桁）</td><td>右端をチェックデジットと誤認／先頭 `0` を許容してしまうバグ</td></tr>
+          <tr><td>消費税 10% / 8% 端数処理</td><td>1インボイスあたり税率ごとに1回のみ</td><td>税率別税抜小計に対し整数円で1回だけ切捨て/切上げ/四捨五入</td><td>明細行ごとに端数処理し `¥334×3` 等で1円ズレ発生（税理士差戻し）</td></tr>
+          <tr><td>経理 CSV 数式インジェクション</td><td>Excel / スプレッドシート開封時の安全対策</td><td>先頭 `=`, `+`, `-`, `@` 検知（純粋な負の数値 `-1250` は除外）</td><td>摘要欄の `=HYPERLINK(...)` が経理PCで自動実行・不正送信される</td></tr>
+          <tr><td>機密データ保護</td><td>取引先単価・口座番号の外部非送信</td><td>ブラウザ CSP `connect-src &#x27;none&#x27;` またはオフライン Python CLI</td><td>無料オンライン検証ツールへのアップロードによる機密情報流出</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. そのまま組み込める検証コード（JavaScript / Python 実測済み）</h2>
+    <pre><code>// 1. 国税庁 登録番号（T + 13桁法人番号）チェックデジット検証（先頭1桁がチェックデジット・範囲1〜9）
+function validateJapanTNumber(raw) {
+  const s = String(raw || &#x27;&#x27;).replace(/[-\s]/g, &#x27;&#x27;).toUpperCase();
+  if (!/^T\d{13}$/.test(s)) return { valid: false };
+  const digits = s.slice(1);
+  let wsum = 0;
+  for (let n = 1; n &lt;= 12; n += 1) {
+    wsum += (digits.charCodeAt(13 - n) - 48) * (n % 2 === 1 ? 1 : 2);
+  }
+  const expected = 9 - (wsum % 9); // 必ず 1〜9（0 は無効）
+  return { valid: (digits.charCodeAt(0) - 48) === expected, expected };
+}
+// 実測検証済み: validateJapanTNumber(&#x27;T7000012050002&#x27;).valid === true (国税庁公開法人番号)
+
+// 2. 10% / 8% 消費税の「1インボイスにつき税率ごとに1回」端数処理（整数円計算）
+function auditInvoiceTaxBuckets(lines, mode = &#x27;floor&#x27;) {
+  const buckets = { 10: 0, 8: 0 };
+  for (const l of lines) if (l.ratePct === 10 || l.ratePct === 8) buckets[l.ratePct] += l.netYen;
+  const calc = (sub, pct) =&gt; mode === &#x27;ceil&#x27; ? Math.ceil((sub * pct) / 100)
+    : mode === &#x27;round&#x27; ? Math.floor((sub * pct + 50) / 100) : Math.floor((sub * pct) / 100);
+  return { tax10: calc(buckets[10], 10), tax8: calc(buckets[8], 8) };
+}
+// 例: ¥334 × 3行 (10%・切捨て) -&gt; 行ごと: ¥99 (違反) / 税率別合計1回: floor(1002*10/100) = ¥100 (正解)
+
+# 3. 経理 CSV の数式インジェクション検知（正当なマイナス返金行 -1250 は誤検知しない）
+import re
+FORMULA_RE = re.compile(r&#x27;^[\t\r]*[=+\-@]&#x27;)
+def is_formula_risk(cell: str) -&gt; bool:
+    return bool(cell and not re.fullmatch(r&#x27;-\d+(?:\.\d+)?&#x27;, cell.strip()) and FORMULA_RE.match(cell))</code></pre>
+
+    <h2>3. 実務運用チェックリスト（サーバー送信ゼロ）</h2>
+    <ul class="check">
+        <li>法人のインボイス登録番号（`T` + 13桁）は、国税庁 Web-API 照会前の前段チェックとしてローカルのモジュラス9検算（先頭桁 `1〜9`）を通し、桁落ちやタイプミスを即座に弾く。</li>
+        <li>10%（標準税率）と 8%（軽減税率 `※`）は必ず税率ごとに合計してから1回だけ端数処理を行い、JavaScript 浮動小数点誤差を避けるため整数円 `(subtotal * ratePct) / 100` で検算する。</li>
+        <li>銀行明細や仕入先請求 CSV を Excel で開く前に、重複請求書番号・桁ズレ・異常額・数式インジェクションを `connect-src &#x27;none&#x27;` のローカルツール（または Chrome 拡張機能）で自動検査する。</li>
+        <li>月末の複数ファイル一括監査と税理士提出用の証憑化には、オフライン Python 3.9+ CLI キットで印刷対応の監査レポート（HTML→PDF）とサニタイズ済み CSV を一括出力する。</li>
+    </ul>
+
+    <h2>4. よくある質問（FAQ）</h2>
+      <details class="faq" open>
+        <summary>個人事業主のインボイス登録番号も法人番号チェックデジット計算で検証できますか？</summary>
+        <p>個人事業主には法人番号とは無関係な13桁が割り当てられるため、形式チェック（T+13桁）は可能ですが、最終的な登録有効性の確認は国税庁インボイス公表サイト／Web-API と併用してください。法人取引先の入力ミスはローカル検算で即座に防止できます。</p>
+      </details>
+      <details class="faq" open>
+        <summary>請求書や銀行 CSV をブラウザツールに読み込ませても外部サーバーへ送信されませんか？</summary>
+        <p>一切送信されません。DevPulse の検証スタジオ・CSV サンドボックスおよび 267+ ユーザー利用中の Chrome 拡張機能はすべて Content-Security-Policy connect-src &#x27;none&#x27; を強制しており、完全ローカルメモリ内で処理します。</p>
+      </details>
+      <details class="faq" open>
+        <summary>無料ツールと買い切り Pro キット（$29〜$79）の違いは何ですか？</summary>
+        <p>無料ブラウザツールは単発検証向けです。買い切りキット（EU/JP E-Invoice Kit $39/$79 または Local CSV Auditor Pro $29/$79、全収録 All-Access Bundle $99/$149）は月額課金なしで大量フォルダ一括 Python CLI、2ファイル銀行突合、日英独ホワイトラベル監査レポート出力を解放します。</p>
+      </details>
+
+    <footer>
+      <p><strong>その他の DevPulse 技術ガイド（EN / DE / JA）：</strong> <a href="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html">CISA KEV SLA, Container SBOM &amp; SOC 2 Playbook</a> · <a href="https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html">llms.txt &amp; AI Search GEO Agency Audit Guide</a> · <a href="https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html">LLM API FinOps, Caching ROI &amp; Provider SLA Guide</a> · <a href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html">EU XRechnung EN 16931 &amp; Japan T-Number E-Invoice Guide</a> · <a href="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html">GitHub Actions SARIF 2.1.0 &amp; Dockerfile PR Gate Guide</a> · <a href="https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html">Zero-Upload CSV Invoice Reconciliation &amp; Formula-Safety Guide</a> · <a href="https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html">Production MCP SSRF, DNS Pinning &amp; Guardrails Guide</a> · <a href="https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html">OpenAPI Breaking-Change CI PR Gate &amp; IDE Guide</a> · <a href="https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html">DE: XRechnung 3.0 &amp; EN 16931 Offline-Validator</a></p>
+      <p><a href="https://allengoldon.github.io/">DevPulse Labs Portal</a> · <a href="https://allengoldon.github.io/guides/">All 10 Playbooks (EN / DE / JA)</a> · <a href="https://allengoldon.github.io/llms.txt">llms.txt</a> · <a href="https://apify.com/devpulse_labs">23 Live Apify MCPs</a> · <a href="https://havsoul.gumroad.com/">Gumroad Storefront</a> · Updated 2026-12-25 · Zero trackers &amp; zero PII.</p>
+    </footer>
+  </div>
+</body>
+</html>

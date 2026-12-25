@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>E-Rechnungspflicht 2025–2026 (EN 16931 / XRechnung 3.0): Leitweg-ID, USt-IdNr. &amp; Summenregeln offline prüfen — DevPulse Labs</title>
+  <meta name="description" content="DSGVO-konformer Praxisleitfaden für die deutsche B2B-E-Rechnungspflicht (§ 14 UStG): Leitweg-ID (ISO 7064 Mod 97-10 ohne 53-Bit-Überlauf), USt-IdNr. (DE+9 Mod 11,10), EN 16931 UBL/CII Cent-Summenregeln und Zero-Upload-Validierung mit connect-src &#x27;none&#x27;.">
+  <link rel="canonical" href="https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DevPulse Labs">
+  <meta property="og:title" content="E-Rechnungspflicht 2025–2026 (EN 16931 / XRechnung 3.0): Leitweg-ID, USt-IdNr. &amp; Summenregeln offline prüfen">
+  <meta property="og:description" content="DSGVO-konformer Praxisleitfaden für die deutsche B2B-E-Rechnungspflicht (§ 14 UStG): Leitweg-ID (ISO 7064 Mod 97-10 ohne 53-Bit-Überlauf), USt-IdNr. (DE+9 Mod 11,10), EN 16931 UBL/CII Cent-Summenregeln und Zero-Upload-Validierung mit connect-src &#x27;none&#x27;.">
+  <meta property="og:url" content="https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="E-Rechnungspflicht 2025–2026 (EN 16931 / XRechnung 3.0): Leitweg-ID, USt-IdNr. &amp; Summenregeln offline prüfen">
+  <meta name="twitter:description" content="DSGVO-konformer Praxisleitfaden für die deutsche B2B-E-Rechnungspflicht (§ 14 UStG): Leitweg-ID (ISO 7064 Mod 97-10 ohne 53-Bit-Überlauf), USt-IdNr. (DE+9 Mod 11,10), EN 16931 UBL/CII Cent-Summenregeln und Zero-Upload-Validierung mit connect-src &#x27;none&#x27;.">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "E-Rechnungspflicht 2025–2026 (EN 16931 / XRechnung 3.0): Leitweg-ID, USt-IdNr. & Summenregeln offline prüfen", "description": "DSGVO-konformer Praxisleitfaden für die deutsche B2B-E-Rechnungspflicht (§ 14 UStG): Leitweg-ID (ISO 7064 Mod 97-10 ohne 53-Bit-Überlauf), USt-IdNr. (DE+9 Mod 11,10), EN 16931 UBL/CII Cent-Summenregeln und Zero-Upload-Validierung mit connect-src 'none'.", "url": "https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html", "inLanguage": "de", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}, "publisher": {"@type": "Organization", "name": "DevPulse Labs", "url": "https://allengoldon.github.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Warum schlägt die Leitweg-ID-Prüfung mit parseInt() in JavaScript fehl?", "acceptedAnswer": {"@type": "Answer", "text": "Number.MAX_SAFE_INTEGER endet bei 16 Dezimalstellen. Eine 20-stellige Leitweg-ID wie 04011000-1234512345-06 verliert in parseInt() still die hinteren Ziffern. Nur zeichenweises Modulo-97 oder BigInt liefert zuverlässig Rest === 1."}}, {"@type": "Question", "name": "Bleiben meine XML-Rechnungen und Steuernummern bei den DevPulse-Studios wirklich lokal?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Sowohl das kostenlose EN/DE/JA E-Invoice Studio als auch die DE §19-UStG-Rechner setzen Content-Security-Policy connect-src 'none' — im DevTools-Netzwerk-Tab lässt sich verifizieren, dass 0 Bytes an externe Server übertragen werden."}}, {"@type": "Question", "name": "Was enthält das EU XRechnung & Japan E-Invoice Kit ($39 Solo / $79 Team) gegenüber dem Browser-Tool?", "acceptedAnswer": {"@type": "Answer", "text": "Das Einmalzahlungs-Kit liefert eine abhängigkeitsfreie Python-3.9+-CLI für ganze Monatsordner, druckbare DE/EN/JA White-Label-Prüfberichte (HTML→PDF), formelsichere CSV-Ausnahmelisten, einen CI-Exit-Code-Gate sowie eine GitHub-Actions-Vorlage ohne Abo-Kosten."}}]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "2025-2026 EU XRechnung EN 16931 & Japan Qualified Invoice Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "url": "https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html", "offers": {"@type": "Offer", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack"}}]</script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a30; --border:#253359; --text:#eef2ff; --muted:#9fb0d6; --accent:#5eead4; --pro:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+    nav.crumb { font-size:.88rem; color:var(--muted); margin-bottom:16px; }
+    nav.crumb a { color:var(--accent); text-decoration:none; }
+    .kicker { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; text-transform:uppercase; background:rgba(94,234,212,.14); color:var(--accent); margin-bottom:10px; }
+    h1 { margin:0 0 12px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.25; }
+    p.lead { color:var(--muted); font-size:1.02rem; margin:0 0 20px; }
+    .cta-box { padding:18px 20px; border-radius:12px; background:linear-gradient(135deg,#111d38,#1b2b52); border:1px solid #35508f; margin:20px 0 28px; }
+    .cta-box strong { color:#fff; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.9rem; border:1px solid var(--border); color:var(--text); background:var(--panel); }
+    .btn.primary { background:#0d9488; border-color:#14b8a6; color:#041515; }
+    .btn.gold { background:#d97706; border-color:#f59e0b; color:#111; }
+    h2 { margin:32px 0 12px; font-size:1.3rem; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    pre { background:#070b16; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:.86rem; line-height:1.5; color:#dbeafe; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin:12px 0 20px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:.88rem; vertical-align:top; }
+    th { background:#172240; color:var(--muted); }
+    ul.check { padding-left:20px; }
+    ul.check li { margin-bottom:10px; }
+    details.faq { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:10px; }
+    details.faq summary { font-weight:700; cursor:pointer; }
+    details.faq p { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:.86rem; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="crumb"><a href="https://allengoldon.github.io/">DevPulse Labs Home</a> / <a href="https://allengoldon.github.io/guides/">Technical Playbooks</a> / DE · E-Rechnung &amp; EN 16931</nav>
+    <span class="kicker">DE · E-Rechnung &amp; EN 16931 · CSP connect-src 'none'</span>
+    <h1>E-Rechnungspflicht 2025–2026 (EN 16931 / XRechnung 3.0): Leitweg-ID, USt-IdNr. &amp; Summenregeln offline prüfen</h1>
+    <p class="lead">DSGVO-konformer Praxisleitfaden für die deutsche B2B-E-Rechnungspflicht (§ 14 UStG): Leitweg-ID (ISO 7064 Mod 97-10 ohne 53-Bit-Überlauf), USt-IdNr. (DE+9 Mod 11,10), EN 16931 UBL/CII Cent-Summenregeln und Zero-Upload-Validierung mit connect-src &#x27;none&#x27;.</p>
+
+    <section class="cta-box" aria-label="Interactive Preview and Commercial Kit">
+      <div><strong>Echte Ausgabe zuerst lokal testen (ohne SaaS-Abo):</strong> Prüfen Sie ein druckbares White-Label-Muster von <code>2025-2026 EU XRechnung EN 16931 &amp; Japan Qualified Invoice Kit</code>, starten Sie unser kostenloses Zero-Upload-Browser-Studio oder sichern Sie sich die lokale Python-CLI per Einmalzahlung.</div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html">Druckbares White-Label-Prüfprotokoll ansehen →</a>
+        <a class="btn primary" href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html">Lokale CSV-Rechnungs-Sandbox starten →</a>
+        <a class="btn gold" href="https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack">Kit sichern ($39 Solo / $79 Team)</a>
+        <a class="btn" href="https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/de/">Kostenloses DE XRechnung-Studio</a>
+        <a class="btn" href="https://allengoldon.github.io/jp-de-freelance-tools/de/">DE §19 UStG / MwSt / IBAN Rechner</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff">Lokale Chrome CSV-Erweiterung</a>
+        <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate">GitHub Marketplace PR Gate (Free)</a>
+        <a class="btn" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle">All-Access Bundle ($99/$149)</a>
+      </div>
+    </section>
+
+    <h2>1. Referenzmatrix — Zwingende EN-16931- &amp; XRechnung-3.0-Prüfregeln im deutschen B2B-Einsatz</h2>
+    <table>
+      <thead>
+        <tr><th>Regel / Feld</th><th>Standard / Bezug</th><th>Deterministische Prüfmethode</th><th>Typische Ablehnungsursache</th></tr>
+      </thead>
+      <tbody>
+          <tr><td>Leitweg-ID (BT-10)</td><td>KoSIT XRechnung 3.0</td><td>ISO 7064 Mod 97-10 zeichenweise (Rest === 1)</td><td>parseInt()-53-Bit-Überlauf ab 17 Stellen (`04011000-1234512345-06`)</td></tr>
+          <tr><td>USt-IdNr. (BT-31)</td><td>BZSt `DE` + 9 Ziffern</td><td>ISO 7064 Mod 11,10 mit `if (sum === 0) sum = 10`</td><td>Fehlender `sum === 0`-Zweig lehnt ~10 % gültige IDs ab (`DE123456788`)</td></tr>
+          <tr><td>BR-CO-10 / BR-CO-13</td><td>EN 16931 UBL 2.1 &amp; CII</td><td>Cent-Ganzzahlsumme `Sum(BT-131) - BT-107 + BT-108 == BT-109`</td><td>Gleitkomma-Rundungsfehler (`0.1 + 0.2`) oder fehlende Nachlässe</td></tr>
+          <tr><td>BR-CO-15 / BR-S-08</td><td>EN 16931 Steuerkategorien</td><td>Steuerbetrag je MwSt-Satz (19 % / 7 %) exakt auf Bemessungsgrundlage</td><td>Vorab gerundete Einzelzeilen-Steuern weichen um 0,01 € ab</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Geprüfte Referenz-Implementierung &amp; Offline-CLI (Copy-Paste)</h2>
+    <pre><code>// 1. Leitweg-ID (BT-10): ISO 7064 Mod 97-10 zeichenweise (vermeidet IEEE-754 53-Bit-Überlauf)
+function validateLeitwegId(raw) {
+  const cleaned = String(raw || &#x27;&#x27;).trim().toUpperCase();
+  const m = cleaned.match(/^(\d{2,12})(?:-([A-Z0-9]{1,30}))?-(\d{2})$/);
+  if (!m) return { valid: false, remainder: -1 };
+  const body = m[1] + (m[2] || &#x27;&#x27;) + m[3];
+  let exp = &#x27;&#x27;;
+  for (let i = 0; i &lt; body.length; i += 1) {
+    const c = body.charCodeAt(i);
+    exp += c &gt;= 65 &amp;&amp; c &lt;= 90 ? String(c - 55) : body[i];
+  }
+  let rem = 0;
+  for (let j = 0; j &lt; exp.length; j += 1) rem = (rem * 10 + (exp.charCodeAt(j) - 48)) % 97;
+  return { valid: rem === 1, remainder: rem };
+}
+// Verifiziert: validateLeitwegId(&#x27;04011000-1234512345-06&#x27;).valid === true; validateLeitwegId(&#x27;991-12345AB-41&#x27;).valid === true
+
+// 2. Deutsche USt-IdNr. (DE + 9 Ziffern): ISO 7064 Mod 11,10 (inkl. sum === 0 Fix)
+function validateGermanUstId(raw) {
+  const s = String(raw || &#x27;&#x27;).replace(/\s+/g, &#x27;&#x27;).toUpperCase();
+  if (!/^DE[1-9]\d{8}$/.test(s)) return false;
+  let product = 10;
+  for (let i = 2; i &lt; 10; i += 1) {
+    let sum = ((s.charCodeAt(i) - 48) + product) % 10;
+    if (sum === 0) sum = 10; // Pflicht-Zweig: verhindert Fehlablehnung von DE123456788!
+    product = (2 * sum) % 11;
+  }
+  return ((11 - product) % 10) === (s.charCodeAt(10) - 48);
+}
+// Verifiziert: validateGermanUstId(&#x27;DE123456788&#x27;) === true; validateGermanUstId(&#x27;DE111111117&#x27;) === true
+
+# 3. Monatsabschluss-Ordner lokal im Dateisystem prüfen (Python 3.9+ CLI, Zero-Upload)
+python3 -B -m einvoice_kit.cli audit --input ./rechnungen_2026/ --lang de --out-dir ./pruefbericht/</code></pre>
+
+    <h2>3. Praxis-Checkliste für DSGVO-konforme E-Rechnungsprüfung</h2>
+    <ul class="check">
+        <li>Keine produktiven XRechnung-XMLs mit Kunden-IBAN, Stückpreisen und Steuernummern auf fremde Server laden — Browser-Validierung strikt über `Content-Security-Policy: connect-src &#x27;none&#x27;` absichern.</li>
+        <li>Leitweg-IDs immer zeichenweise oder per BigInt modulo 97 prüfen (sowohl numerische 20-Steller als auch alphanumerische Feinadressierungen wie `991-12345AB-41`).</li>
+        <li>USt-IdNr.-Prüfziffern lokal via Mod 11,10 vorfiltern, um Tippfehler vor dem Versand abzufangen, und für innergemeinschaftliche Lieferungen zusätzlich die qualifizierte BZSt/VIES-Bestätigung protokollieren.</li>
+        <li>Alle EN-16931-Summen (`BT-106`, `BT-109`, `BT-110`, `BT-112`) ausschließlich in Euro-Cent (`Decimal` / Ganzzahl) statt IEEE-754-Float abgleichen und Prüfprotokolle als druckbares White-Label-PDF für den Steuerberater archivieren.</li>
+    </ul>
+
+    <h2>4. Häufig gestellte Fragen (FAQ)</h2>
+      <details class="faq" open>
+        <summary>Warum schlägt die Leitweg-ID-Prüfung mit parseInt() in JavaScript fehl?</summary>
+        <p>Number.MAX_SAFE_INTEGER endet bei 16 Dezimalstellen. Eine 20-stellige Leitweg-ID wie 04011000-1234512345-06 verliert in parseInt() still die hinteren Ziffern. Nur zeichenweises Modulo-97 oder BigInt liefert zuverlässig Rest === 1.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Bleiben meine XML-Rechnungen und Steuernummern bei den DevPulse-Studios wirklich lokal?</summary>
+        <p>Ja. Sowohl das kostenlose EN/DE/JA E-Invoice Studio als auch die DE §19-UStG-Rechner setzen Content-Security-Policy connect-src &#x27;none&#x27; — im DevTools-Netzwerk-Tab lässt sich verifizieren, dass 0 Bytes an externe Server übertragen werden.</p>
+      </details>
+      <details class="faq" open>
+        <summary>Was enthält das EU XRechnung &amp; Japan E-Invoice Kit ($39 Solo / $79 Team) gegenüber dem Browser-Tool?</summary>
+        <p>Das Einmalzahlungs-Kit liefert eine abhängigkeitsfreie Python-3.9+-CLI für ganze Monatsordner, druckbare DE/EN/JA White-Label-Prüfberichte (HTML→PDF), formelsichere CSV-Ausnahmelisten, einen CI-Exit-Code-Gate sowie eine GitHub-Actions-Vorlage ohne Abo-Kosten.</p>
+      </details>
+
+    <footer>
+      <p><strong>Weitere DevPulse-Handbücher (EN / DE / JA):</strong> <a href="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html">CISA KEV SLA, Container SBOM &amp; SOC 2 Playbook</a> · <a href="https://allengoldon.github.io/guides/llms-txt-geo-ai-search-agency-audit-guide.html">llms.txt &amp; AI Search GEO Agency Audit Guide</a> · <a href="https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html">LLM API FinOps, Caching ROI &amp; Provider SLA Guide</a> · <a href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html">EU XRechnung EN 16931 &amp; Japan T-Number E-Invoice Guide</a> · <a href="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html">GitHub Actions SARIF 2.1.0 &amp; Dockerfile PR Gate Guide</a> · <a href="https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html">Zero-Upload CSV Invoice Reconciliation &amp; Formula-Safety Guide</a> · <a href="https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html">Production MCP SSRF, DNS Pinning &amp; Guardrails Guide</a> · <a href="https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html">OpenAPI Breaking-Change CI PR Gate &amp; IDE Guide</a> · <a href="https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html">JA: インボイス T番号・端数処理＆CSV監査ガイド</a></p>
+      <p><a href="https://allengoldon.github.io/">DevPulse Labs Portal</a> · <a href="https://allengoldon.github.io/guides/">All 10 Playbooks (EN / DE / JA)</a> · <a href="https://allengoldon.github.io/llms.txt">llms.txt</a> · <a href="https://apify.com/devpulse_labs">23 Live Apify MCPs</a> · <a href="https://havsoul.gumroad.com/">Gumroad Storefront</a> · Updated 2026-12-25 · Zero trackers &amp; zero PII.</p>
+    </footer>
+  </div>
+</body>
+</html>

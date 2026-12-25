@@ -18,6 +18,8 @@
   <url><loc>https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://allengoldon.github.io/guides/openapi-breaking-change-ci-pr-gate-guide.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://allengoldon.github.io/guides/de-xrechnung-en16931-offline-validator.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://allengoldon.github.io/guides/ja-invoice-t-number-offline-audit.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://allengoldon.github.io/devpulse-tools/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://allengoldon.github.io/zeroupload-micro-tools/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://allengoldon.github.io/marginledger-tools/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
